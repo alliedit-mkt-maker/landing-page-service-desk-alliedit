@@ -47,7 +47,7 @@ export function VideoconferenciaPage({ formId = VC_FORM_ID, description: formDes
   return (
     <LpProvider modalTitle="Pedir cotação de videoconferência." formId={formId || undefined} description={formDescription} product={product}>
       <div className="min-h-screen bg-surface text-petrol font-sans">
-        <SiteNavbar />
+        <SiteNavbar logoLink={false} />
         <main>
           <Hero />
           <Clients centered />

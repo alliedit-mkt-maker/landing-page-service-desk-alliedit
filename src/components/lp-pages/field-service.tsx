@@ -69,9 +69,9 @@ function Header() {
   return (
     <header className="sticky top-0 z-50 w-full bg-brand text-brand-foreground">
       <div className="mx-auto flex h-[3.85rem] max-w-7xl items-center justify-center px-6">
-        <a href="#top" aria-label="Allied IT" className="flex items-center">
+        <div className="flex items-center">
           <img src={alliedLogo.url} alt="Allied IT" className="h-[2.625rem] w-auto" />
-        </a>
+        </div>
       </div>
     </header>
   );

@@ -42,7 +42,7 @@ const SIMPLE_ITEMS = [
   { label: "Blog", to: "/blog" },
 ] as const;
 
-export function SiteNavbar() {
+export function SiteNavbar({ logoLink = true }: { logoLink?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [menu, setMenu] = useState<"servicos" | "produtos" | null>(null);
@@ -106,12 +106,8 @@ export function SiteNavbar() {
         }`}
       >
 
-        <Link
-          to="/"
-          aria-label="Allied IT, ir para a página inicial"
-          onClick={() => setOpen(false)}
-          className="flex items-center"
-        >
+        {(() => {
+          const logo = (<>
           <span
             className={`relative z-10 flex items-center justify-center rounded-full transition-all duration-500 ${
               scrolled ? "bg-white p-1 shadow-[0_4px_14px_-6px_rgba(0,0,0,0.5)]" : "bg-transparent p-0"
@@ -140,7 +136,20 @@ export function SiteNavbar() {
             />
           </span>
 
-        </Link>
+</>);
+          return logoLink ? (
+            <Link
+              to="/"
+              aria-label="Allied IT, ir para a página inicial"
+              onClick={() => setOpen(false)}
+              className="flex items-center"
+            >
+              {logo}
+            </Link>
+          ) : (
+            <div className="flex items-center">{logo}</div>
+          );
+        })()}
 
         <div className="hidden items-center gap-7 lg:flex">
           <nav aria-label="Navegação principal" className="flex items-center gap-7">
