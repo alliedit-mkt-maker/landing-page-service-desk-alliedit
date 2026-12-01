@@ -24,8 +24,8 @@ const pillars = [
     title: "Governança real",
     main: "Painel em Power BI com SLA, CSAT e taxa de abandono, reunião semanal e book mensal. Resolvemos a causa, não só o sintoma.",
     micro: {
-      internal: "Sua equipe interna deixa de apagar incêndio e foca no estratégico.",
-      external: "Análise de causa raiz no contrato, em vez de só fechar ticket.",
+      internal: "Painel em Power BI com SLA, CSAT e taxa de abandono, reunião semanal e book mensal. Sua equipe interna deixa de apagar incêndio e foca no estratégico.",
+      external: "Painel em Power BI com SLA, CSAT e taxa de abandono, reunião semanal e book mensal. Análise de causa raiz no contrato, em vez de só fechar ticket.",
       default: "Operação que evolui em vez de só atender.",
     },
   },
