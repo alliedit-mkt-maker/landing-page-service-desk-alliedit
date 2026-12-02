@@ -415,36 +415,111 @@ export async function fetchPosts(params: { page: number; categoryId: number | nu
   return { posts, totalPages };
 }
 
+type ArchiveEntry = Pick<WpPost, "id" | "title" | "date">;
+const ARCHIVE_INDEX_TTL_MS = 5 * 60_000;
+const ARCHIVE_CACHE_LIMIT = 32;
+const archiveIndexes = new Map<number | null, { posts: ArchiveEntry[]; expiresAt: number }>();
+const archiveRequests = new Map<number | null, Promise<ArchiveEntry[]>>();
+
+// Archive-only deadlines include response-body parsing. Other readers and SEO
+// retain their existing cache-buster and request behavior.
+async function archiveJson(path: string, signal?: AbortSignal): Promise<{ data: unknown; headers: Headers }> {
+  const deadline = AbortSignal.timeout(10_000);
+  const response = await fetch(`${WP_API_URL}${path}&_cb=${cacheBuster()}`, {
+    headers: { Accept: "application/json" },
+    signal: signal ? AbortSignal.any([signal, deadline]) : deadline,
+  });
+  if (!response.ok) throw new Error(`WordPress respondeu ${response.status}`);
+  return { data: await response.json(), headers: response.headers };
+}
+
+function isArchiveEntry(value: unknown): value is ArchiveEntry {
+  if (!value || typeof value !== "object") return false;
+  const post = value as Partial<ArchiveEntry>;
+  return Number.isInteger(post.id) && typeof post.date === "string"
+    && Number.isFinite(Date.parse(post.date)) && typeof post.title?.rendered === "string";
+}
+
+async function loadArchiveIndex(categoryId: number | null): Promise<ArchiveEntry[]> {
+  const all: ArchiveEntry[] = [];
+  const signal = AbortSignal.timeout(20_000);
+  for (let page = 1; page <= 100; page += 1) {
+    const query = new URLSearchParams({ per_page: "100", page: String(page), _fields: "id,title,date" });
+    if (categoryId) query.set("categories", String(categoryId));
+    const { data, headers } = await archiveJson(`/posts?${query}`, signal);
+    if (!Array.isArray(data) || !data.every(isArchiveEntry)) {
+      throw new Error("WordPress retornou um índice de artigos inválido");
+    }
+    all.push(...data);
+    const pages = Number(headers.get("X-WP-TotalPages"));
+    if (data.length < 100 || (pages > 0 && page >= pages)) return dedupeByTitle(all);
+  }
+  throw new Error("O índice WordPress excedeu o limite de paginação");
+}
+
+async function archiveIndex(categoryId: number | null): Promise<ArchiveEntry[]> {
+  const cached = archiveIndexes.get(categoryId);
+  if (cached && cached.expiresAt > Date.now()) return cached.posts;
+  archiveIndexes.delete(categoryId);
+  const pending = archiveRequests.get(categoryId);
+  if (pending) return pending;
+  const request = loadArchiveIndex(categoryId).then((posts) => {
+    // Bounded per-isolate public metadata cache; never cache rejected requests.
+    if (archiveIndexes.size >= ARCHIVE_CACHE_LIMIT) {
+      const oldest = archiveIndexes.keys().next();
+      if (!oldest.done) archiveIndexes.delete(oldest.value);
+    }
+    archiveIndexes.set(categoryId, { posts, expiresAt: Date.now() + ARCHIVE_INDEX_TTL_MS });
+    return posts;
+  }).finally(() => archiveRequests.delete(categoryId));
+  archiveRequests.set(categoryId, request);
+  return request;
+}
+
 export async function fetchArchivePage(params: {
   page: number;
   categoryId: number | null;
 }): Promise<{ posts: WpPost[]; totalPages: number }> {
-  const perRequest = 100;
-  const all: WpPost[] = [];
-
-  for (let apiPage = 1; apiPage <= 100; apiPage += 1) {
-    const query = new URLSearchParams({
-      _embed: "1",
-      per_page: String(perRequest),
-      page: String(apiPage),
-    });
-    if (params.categoryId) query.set("categories", String(params.categoryId));
-
-    const res = await wpFetch(`/posts?${query.toString()}`);
-    const chunk = (await res.json()) as WpPost[];
-    all.push(...chunk);
-    if (chunk.length < perRequest) break;
-  }
-
-  const unique = dedupeByTitle(all);
+  const unique = await archiveIndex(params.categoryId);
   const totalPages = Math.max(1, Math.ceil(unique.length / POSTS_PER_PAGE));
   const start = (params.page - 1) * POSTS_PER_PAGE;
-  return { posts: unique.slice(start, start + POSTS_PER_PAGE), totalPages };
+  const selected = unique.slice(start, start + POSTS_PER_PAGE);
+  if (!selected.length) return { posts: [], totalPages };
+  const query = new URLSearchParams({
+    include: selected.map((post) => post.id).join(","),
+    per_page: String(POSTS_PER_PAGE),
+    _embed: "author,wp:featuredmedia,wp:term",
+    _fields: "id,slug,date,modified,link,title,excerpt,content,categories,_links,_embedded",
+  });
+  const { data } = await archiveJson(`/posts?${query}`);
+  if (!Array.isArray(data) || !data.every((post: unknown) => {
+    if (!isArchiveEntry(post)) return false;
+    const card = post as Partial<WpPost>;
+    return typeof card.slug === "string" && typeof card.link === "string"
+      && typeof card.content?.rendered === "string" && typeof card.excerpt?.rendered === "string"
+      && Array.isArray(card.categories);
+  })) throw new Error("WordPress retornou dados de artigos inválidos");
+  const byId = new Map((data as WpPost[]).map((post) => [post.id, post]));
+  const posts = selected.map(({ id }) => {
+    const post = byId.get(id);
+    if (!post) {
+      // A deletion/publication change between index and details must not leave
+      // a broken cached catalogue for five minutes. Retry on the next request.
+      archiveIndexes.delete(params.categoryId);
+      throw new Error(`Artigo ${id} indisponível no WordPress; tente novamente`);
+    }
+    return post;
+  });
+  return { posts, totalPages };
 }
 
-export async function fetchCategories(): Promise<WpCategory[]> {
-  const res = await wpFetch("/categories?per_page=100&orderby=count&order=desc");
-  const cats = (await res.json()) as WpCategory[];
+export async function fetchCategories(archiveDeadline = false): Promise<WpCategory[]> {
+  const path = "/categories?per_page=100&orderby=count&order=desc";
+  const data = archiveDeadline
+    ? (await archiveJson(path)).data
+    : await (await wpFetch(path)).json();
+  if (!Array.isArray(data)) throw new Error("WordPress retornou categorias inválidas");
+  const cats = data as WpCategory[];
   return cats.filter((c) => c.count > 0 && c.slug !== "sem-categoria");
 }
 

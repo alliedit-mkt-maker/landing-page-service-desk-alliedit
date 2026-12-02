@@ -24,3 +24,5 @@
 - [ ] Confirm real product-form submissions in HubSpot; awaiting the user's test contact details and receipt confirmation.
 - [x] Replace every HubSpot lead embed with the shared n8n JSON form, preserve current questions/tracking/confirmation, and verify success and failure without changing careers, authentication or cron.
 - [ ] Allow browser POSTs with JSON content type and the site origins in the n8n webhook CORS settings; its current OPTIONS response is 500 without access-control-allow-origin.
+- [x] Optimize blog archive reads and verify 134 tests, real-card equivalence, preview pagination/categories/search/article/images/SEO; automatic build passed.
+- [ ] Publish the verified blog optimization after the final save checks pass.

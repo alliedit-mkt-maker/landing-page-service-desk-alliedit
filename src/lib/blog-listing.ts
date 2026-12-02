@@ -17,7 +17,7 @@ export const BLOG_CATEGORY_SLUGS = [
 export async function loadBlogListing(page: number, categorySlug?: string) {
   if (!Number.isInteger(page) || page < 1) throw notFound();
 
-  const categories = await fetchCategories();
+  const categories = await fetchCategories(true);
   const visibleCategories = categories.filter((category) =>
     BLOG_CATEGORY_SLUGS.includes(category.slug as (typeof BLOG_CATEGORY_SLUGS)[number]),
   ).map((category) =>
@@ -29,20 +29,13 @@ export async function loadBlogListing(page: number, categorySlug?: string) {
 
   if (categorySlug && !category) throw notFound();
 
-  try {
-    const result = await fetchArchivePage({ page, categoryId: category?.id ?? null });
-    if (page > result.totalPages) throw notFound();
-    return {
-      posts: result.posts.map(slimPost),
-      totalPages: result.totalPages,
-      categories: visibleCategories,
-      category: category ?? null,
-      page,
-    };
-  } catch (error) {
-    if (error && typeof error === "object" && "isNotFound" in error) throw error;
-    const status = error instanceof Error ? /respondeu 400/.test(error.message) : false;
-    if (status) throw notFound();
-    throw error;
-  }
+  const result = await fetchArchivePage({ page, categoryId: category?.id ?? null });
+  if (page > result.totalPages) throw notFound();
+  return {
+    posts: result.posts.map(slimPost),
+    totalPages: result.totalPages,
+    categories: visibleCategories,
+    category: category ?? null,
+    page,
+  };
 }
