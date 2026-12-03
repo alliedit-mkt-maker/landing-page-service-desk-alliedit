@@ -8,6 +8,8 @@ export const CAREERS_TEST_PARAM = "candidatura";
 export const CAREERS_TEST_VALUE = "teste";
 
 export const CAREERS_EMAIL = "vagas@alliedit.com.br";
+/** Assunto modelo usado no botão ENVIAR CURRÍCULO do pop-up informativo. */
+export const CAREERS_SUBJECT_TEMPLATE = "Nome do cargo - Localidade - Seu nome";
 export const CAREERS_ENDPOINT = "/api/public/candidatura";
 
 export const CAREER_AREAS = [

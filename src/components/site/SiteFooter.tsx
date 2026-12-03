@@ -1,6 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { CareersModal } from "./CareersModal";
+import { CareersInfoModal } from "./CareersInfoModal";
+import { pushEvent } from "@/components/lp/LpProvider";
 import { GeneralContactLink } from "./GeneralContact";
 import { CAREERS_TEST_PARAM, CAREERS_TEST_VALUE, careersPopupEnabled } from "@/lib/careers";
 
@@ -26,6 +28,8 @@ const INSTITUCIONAL: { label: string; to: string }[] = [
 export function SiteFooter() {
   const [careersOpen, setCareersOpen] = useState(false);
   const [careersTest, setCareersTest] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
+  const careersLinkRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
     const isTest = new URLSearchParams(window.location.search).get(CAREERS_TEST_PARAM) === CAREERS_TEST_VALUE;
@@ -98,6 +102,20 @@ export function SiteFooter() {
                   <button type="button" onClick={() => setCareersOpen(true)} className={item}>
                     {i.label}
                   </button>
+                ) : i.label === "Trabalhe Conosco" ? (
+                  <a
+                    ref={careersLinkRef}
+                    href="/contato"
+                    className={item}
+                    onClick={(e) => {
+                      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                      e.preventDefault();
+                      pushEvent("cta_click", { button_name: "footer_careers", source: window.location.pathname });
+                      setInfoOpen(true);
+                    }}
+                  >
+                    {i.label}
+                  </a>
                 ) : i.label === "Contato" ? (
                   <GeneralContactLink buttonName="footer_contact" className={item}>
                     {i.label}
@@ -143,6 +161,7 @@ export function SiteFooter() {
           </div>
         </div>
       </div>
+      {!careersActive && <CareersInfoModal open={infoOpen} onOpenChange={setInfoOpen} returnFocus={() => careersLinkRef.current} />}
       {careersActive && <CareersModal open={careersOpen} onOpenChange={setCareersOpen} />}
     </footer>
   );
