@@ -49,6 +49,7 @@ export function isBlogContactHref(href: string, slug: string, origin: string): b
   } catch { return false; }
 }
 
-export function blogSubmissionOrigin(pathname: string) {
-  return { formulario: "Blog", pagina: pathname };
+export function blogSubmissionOrigin(origin: string, pathname: string) {
+  const articleUrl = new URL(pathname, origin);
+  return { formulario: "Blog", pagina: `${articleUrl.origin}${articleUrl.pathname}` };
 }

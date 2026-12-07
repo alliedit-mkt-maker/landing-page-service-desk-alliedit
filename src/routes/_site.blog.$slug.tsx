@@ -182,7 +182,7 @@ function BlogArticle() {
       const href = anchor?.getAttribute("href");
       if (anchor && href && (isBlogContactHref(href, slug, window.location.origin) || isBlogContactHref(href, slug, SITE_ORIGIN))) {
         event.preventDefault();
-        openGeneralContact(anchor, "blog_link", blogSubmissionOrigin(window.location.pathname));
+        openGeneralContact(anchor, "blog_link", blogSubmissionOrigin(window.location.origin, window.location.pathname));
         return;
       }
       if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;

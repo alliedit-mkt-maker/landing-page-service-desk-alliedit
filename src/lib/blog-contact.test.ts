@@ -56,12 +56,18 @@ test("Blog origin changes only formulario and pagina in otherwise identical subm
   const definition = getLeadForm(GENERAL_CONTACT_FORM.formId);
   const input = { submissionId: 'test-1', nome: 'Teste', empresa: 'Teste', email: 'test@example.com', whatsapp: '(11) 98765-4321', produto: definition.product, formulario: definition.formulario, pagina: 'https://alliedit.com.br/blog/test?utm_source=test', utms: { utm_source: 'test', gclid: 'g-test', fbclid: 'f-test' }, respostas: { assunto: 'Outro assunto' } };
   const menu = buildLeadPayload(input);
-  const blog = buildLeadPayload({ ...input, ...blogSubmissionOrigin('/blog/test') });
+  const blog = buildLeadPayload({ ...input, ...blogSubmissionOrigin('https://alliedit.com.br', '/blog/test') });
   assert.equal(menu.formulario, 'general_contact');
   assert.equal(menu.pagina, input.pagina);
   assert.equal(blog.formulario, 'Blog');
-  assert.equal(blog.pagina, '/blog/test');
+  assert.equal(blog.pagina, 'https://alliedit.com.br/blog/test');
   assert.deepEqual({ ...blog, formulario: menu.formulario, pagina: menu.pagina }, menu);
   assert.equal(blog.produto, 'Contato geral');
   assert.equal(blog.whatsapp, '11987654321');
+});
+test("Blog origin uses the current site domain and removes parameters and fragments", () => {
+  assert.deepEqual(
+    blogSubmissionOrigin('https://preview.example.com', '/blog/outsourcing-de-ti-sp?utm_source=test#fale-com-especialista'),
+    { formulario: 'Blog', pagina: 'https://preview.example.com/blog/outsourcing-de-ti-sp' },
+  );
 });
