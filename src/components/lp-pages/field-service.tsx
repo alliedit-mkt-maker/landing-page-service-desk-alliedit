@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useState, type MouseEvent } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -113,12 +113,6 @@ function Hero({ onCTA }: { onCTA: () => void }) {
           >
             Falar com especialista
           </button>
-          <a
-            href="#dor"
-            className="inline-flex items-center gap-2 border border-brand/30 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-brand transition hover:border-brand hover:bg-brand hover:text-brand-foreground"
-          >
-            Ver como funciona
-          </a>
         </div>
       </div>
 
@@ -135,20 +129,6 @@ function LojasMelStrip() {
         <p className="text-sm font-semibold text-brand-deep md:text-base">
           Lojas Mel: mais de 55 lojas atendidas, 40% menos custo com suporte em campo e SLA 5% acima da meta.
         </p>
-        <a
-          href="#cases"
-          onClick={(e) => {
-            const el = document.getElementById("cases");
-            if (!el) return;
-            e.preventDefault();
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-            history.replaceState(null, "", "#cases");
-          }}
-          className="text-sm font-bold uppercase tracking-wider text-brand underline-offset-4 hover:underline"
-        >
-          Ver o case
-        </a>
       </div>
     </section>
   );
@@ -183,6 +163,39 @@ function Clients() {
             </div>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------- Section shortcuts ---------- */
+function SectionShortcuts() {
+  const scrollToSection = (event: MouseEvent<HTMLAnchorElement>, targetId: string) => {
+    const target = document.getElementById(targetId);
+    if (!target) return;
+    event.preventDefault();
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    history.replaceState(null, "", `#${targetId}`);
+  };
+
+  return (
+    <section aria-label="Atalhos da página" className="bg-white py-8 md:py-12">
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-4 px-6 sm:flex-row">
+        <a
+          href="#dor"
+          onClick={(event) => scrollToSection(event, "dor")}
+          className="inline-flex w-full items-center justify-center gap-2 border border-brand/30 px-7 py-4 text-sm font-semibold uppercase tracking-wider text-brand transition hover:border-brand hover:bg-brand hover:text-brand-foreground sm:w-auto"
+        >
+          Ver como funciona
+        </a>
+        <a
+          href="#cases"
+          onClick={(event) => scrollToSection(event, "cases")}
+          className="inline-flex w-full items-center justify-center text-sm font-bold uppercase tracking-wider text-brand underline-offset-4 hover:underline sm:w-auto"
+        >
+          Ver o case
+        </a>
       </div>
     </section>
   );
@@ -223,7 +236,7 @@ function PainScenarios({
   const active = scenarios.find((s) => s.key === selected) ?? scenarios[0];
 
   return (
-    <section id="dor" className="bg-[#fafafa] py-24">
+    <section id="dor" className="scroll-mt-20 bg-[#fafafa] py-24">
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <div className="mx-auto mb-12 max-w-3xl text-center">
@@ -852,6 +865,7 @@ export function FieldServicePage() {
         <Hero onCTA={openModal} />
         <LojasMelStrip />
         <Clients />
+        <SectionShortcuts />
         <ResidenteVolante onCTA={openModal} />
         <PainScenarios selected={selectedPath} onSelect={setSelectedPath} />
         <Pillars onCTA={openModal} selected={selectedPath} />

@@ -28,3 +28,4 @@
 - [x] Request publication of verified blog optimization (81d18fb); deployment scheduled, completion not yet confirmed.
 - [x] Add article contact buttons and reserved contact links; verify 144 tests, six articles at desktop/390 px, nine intercepted submissions and all 104 available article bodies; deliver report without publishing.
 - [x] Send the current-origin full article URL without query or fragment only for blog contact submissions; verify both buttons and the reserved link with intercepted requests, 145 passing tests, preserved UTMs, events and thank-you behavior, without publishing.
+- [x] Move the two Field Service shortcut buttons below the client logos, preserve their events and destinations, and verify desktop/mobile and the form without publishing; record the pre-existing thank-you route content issue.
