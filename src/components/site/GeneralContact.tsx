@@ -4,14 +4,28 @@ import { pushEvent } from "@/components/lp/LpProvider";
 import { GENERAL_CONTACT_FORM } from "@/lib/general-contact-form";
 
 const OPEN_EVENT = "allied:open-general-contact";
+type SubmissionOrigin = { formulario: string; pagina: string };
+type ContactRequest = { trigger: HTMLElement | null; submissionOrigin?: SubmissionOrigin };
+
+export function openGeneralContact(trigger: HTMLElement | null, buttonName: string, submissionOrigin?: SubmissionOrigin) {
+  const source = window.location.pathname;
+  pushEvent("cta_click", { button_name: buttonName, source });
+  pushEvent("modal_open", { modal_name: "lead_form", source });
+  window.dispatchEvent(new CustomEvent<ContactRequest>(OPEN_EVENT, {
+    detail: { trigger, ...(submissionOrigin ? { submissionOrigin } : {}) },
+  }));
+}
 
 /** Single general HubSpot modal per page; links dispatch an event so the modal survives menus unmounting. */
 export function GeneralContactHost() {
   const [open, setOpen] = useState(false);
+  const [submissionOrigin, setSubmissionOrigin] = useState<SubmissionOrigin | undefined>();
   const triggerRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const onOpen = (e: Event) => {
-      triggerRef.current = (e as CustomEvent<HTMLElement | null>).detail ?? null;
+      const request = (e as CustomEvent<ContactRequest>).detail;
+      triggerRef.current = request.trigger;
+      setSubmissionOrigin(request.submissionOrigin);
       setOpen(true);
     };
     window.addEventListener(OPEN_EVENT, onOpen);
@@ -27,6 +41,7 @@ export function GeneralContactHost() {
       product={GENERAL_CONTACT_FORM.product}
       source={typeof window !== "undefined" ? window.location.pathname : "site"}
       returnFocusRef={triggerRef}
+      submissionOrigin={submissionOrigin}
     />
   );
 }
@@ -48,14 +63,9 @@ export function GeneralContactLink({
   const onClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    const source = window.location.pathname;
-    pushEvent("cta_click", { button_name: buttonName, source });
-    pushEvent("modal_open", { modal_name: "lead_form", source });
     const target = e.currentTarget;
     onActivate?.();
-    window.dispatchEvent(
-      new CustomEvent(OPEN_EVENT, { detail: target.isConnected ? target : fallbackFocus?.() ?? null }),
-    );
+    openGeneralContact(target.isConnected ? target : fallbackFocus?.() ?? null, buttonName);
   };
   return (
     <a href="/contato" className={className} onClick={onClick}>

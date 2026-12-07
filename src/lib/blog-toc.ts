@@ -55,6 +55,7 @@ export function resolveBlogToc(html: string, context?: ArticleContext) {
   for (const m of html.matchAll(/<a\b[^>]*>([\s\S]*?)<\/a\s*>/gi)) {
     const href = attribute(m[0].slice(0, m[0].indexOf(">") + 1), "href");
     if (!href || !href.includes("#") || !fragment(href)) continue;
+    if (fragment(href) === "fale-com-especialista") continue;
     const inToc = m.index < firstHeading;
     const conversion = !href.startsWith("#") && isSelfFragment(href, context);
     if (!href.startsWith("#") && !conversion) { if (inToc) external.push({ href, text: plain(m[1]) }); continue; }

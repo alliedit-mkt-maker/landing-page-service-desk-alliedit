@@ -3,7 +3,7 @@ import { ThankYouDialog } from "./ThankYouDialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { LeadForm } from "@/components/forms/LeadForm";
 
-export function ContactModal({ open, onOpenChange, source, title = "Vamos falar de Service Desk.", formId, description = "Formulário de contato Allied IT Service Desk", product, returnFocusRef }: { open: boolean; onOpenChange: (v: boolean) => void; source?: string; title?: string; formId?: string; description?: string; product?: string; captureAttribution?: boolean; returnFocusRef?: { current: HTMLElement | null } }) {
+export function ContactModal({ open, onOpenChange, source, title = "Vamos falar de Service Desk.", formId, description = "Formulário de contato Allied IT Service Desk", product, returnFocusRef, submissionOrigin }: { open: boolean; onOpenChange: (v: boolean) => void; source?: string; title?: string; formId?: string; description?: string; product?: string; captureAttribution?: boolean; returnFocusRef?: { current: HTMLElement | null }; submissionOrigin?: { formulario: string; pagina: string } | undefined }) {
   const [thanks, setThanks] = useState(false);
   const [submittedPageUrl, setSubmittedPageUrl] = useState("");
 
@@ -32,6 +32,7 @@ export function ContactModal({ open, onOpenChange, source, title = "Vamos falar 
               formId={formId}
               product={product}
               source={source}
+              submissionOrigin={submissionOrigin}
               onSubmitted={(pageUrl) => {
                 setSubmittedPageUrl(pageUrl);
                 setTimeout(() => {

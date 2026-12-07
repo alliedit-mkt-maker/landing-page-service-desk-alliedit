@@ -12,10 +12,11 @@ type LeadFormProps = {
   product?: string;
   source?: string;
   formName?: string;
+  submissionOrigin?: { formulario: string; pagina: string } | undefined;
   onSubmitted: (pageUrl: string) => void;
 };
 
-export function LeadForm({ formId, product, source, formName, onSubmitted }: LeadFormProps) {
+export function LeadForm({ formId, product, source, formName, onSubmitted, submissionOrigin }: LeadFormProps) {
   const activeFormId = formId || DEFAULT_FORM_ID;
   const definition = getLeadForm(activeFormId);
   const formRef = useRef<HTMLFormElement>(null);
@@ -51,8 +52,8 @@ export function LeadForm({ formId, product, source, formName, onSubmitted }: Lea
       email: String(data.get("email") ?? ""),
       whatsapp: normalizeBrDigits(whatsapp),
       produto: product ?? definition.product,
-      formulario: formName ?? definition.formulario,
-      pagina: pageUrl,
+      formulario: submissionOrigin?.formulario ?? formName ?? definition.formulario,
+      pagina: submissionOrigin?.pagina ?? pageUrl,
       utms: getUtms(),
       respostas,
     });

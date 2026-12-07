@@ -26,3 +26,4 @@
 - [ ] Allow browser POSTs with JSON content type and the site origins in the n8n webhook CORS settings; its current OPTIONS response is 500 without access-control-allow-origin.
 - [x] Optimize blog archive reads and verify 134 tests, real-card equivalence, preview pagination/categories/search/article/images/SEO; automatic build passed.
 - [x] Request publication of verified blog optimization (81d18fb); deployment scheduled, completion not yet confirmed.
+- [x] Add article contact buttons and reserved contact links; verify 144 tests, six articles at desktop/390 px, nine intercepted submissions and all 104 available article bodies; deliver report without publishing.

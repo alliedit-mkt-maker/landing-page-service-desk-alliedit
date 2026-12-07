@@ -1,4 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState, type RefObject } from "react";
+import { createPortal } from "react-dom";
+import { BlogContactButton } from "@/components/site/BlogContactButton";
+import { openGeneralContact } from "@/components/site/GeneralContact";
+import { blogContactInsertionOffset, blogSubmissionOrigin, isBlogContactHref } from "@/lib/blog-contact";
 import { resolveBlogToc } from "@/lib/blog-toc";
 import { blogBreadcrumb, blogFaqSchema } from "@/lib/blog-schema";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
@@ -105,6 +109,11 @@ export const Route = createFileRoute("/_site/blog/$slug")({
   component: BlogArticle,
 });
 
+// Keep the HTML host stable when portal state changes so React does not clear its button.
+const ArticleContent = memo(function ArticleContent({ html, contentRef }: { html: string; contentRef: RefObject<HTMLDivElement | null> }) {
+  return <div ref={contentRef} className="site-article mt-9" dangerouslySetInnerHTML={{ __html: html }} />;
+});
+
 function BlogArticle() {
   const articleRef = useRef<HTMLDivElement>(null);
   const { slug } = Route.useParams();
@@ -125,6 +134,16 @@ function BlogArticle() {
     [rawHtml, slug],
   );
   const [safeHtml, setSafeHtml] = useState<string | null>(baseHtml);
+  const [inlineHost, setInlineHost] = useState<Element | null>(null);
+  const renderedHtml = useMemo(() => {
+    if (!safeHtml) return safeHtml;
+    const offset = blogContactInsertionOffset(safeHtml);
+    return offset === null ? safeHtml : `${safeHtml.slice(0, offset)}<div data-blog-contact-inline=""></div>${safeHtml.slice(offset)}`;
+  }, [safeHtml]);
+
+  useEffect(() => {
+    setInlineHost(articleRef.current?.querySelector("[data-blog-contact-inline]") ?? null);
+  }, [renderedHtml]);
 
   useEffect(() => {
     let cancelled = false;
@@ -158,9 +177,15 @@ function BlogArticle() {
       target.scrollIntoView({ behavior: smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant", block: "start" });
     };
     const click = (event: MouseEvent) => {
-      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+      if (event.defaultPrevented || event.button !== 0) return;
       const anchor = event.target instanceof Element ? event.target.closest("a") : null;
       const href = anchor?.getAttribute("href");
+      if (anchor && href && (isBlogContactHref(href, slug, window.location.origin) || isBlogContactHref(href, slug, SITE_ORIGIN))) {
+        event.preventDefault();
+        openGeneralContact(anchor, "blog_link", blogSubmissionOrigin(window.location.pathname));
+        return;
+      }
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       if (!href?.startsWith("#")) return;
       let targetId: string;
       try { targetId = decodeURIComponent(href.slice(1)); } catch { return; }
@@ -239,11 +264,13 @@ function BlogArticle() {
         </h1>
 
         {safeHtml ? (
-          <div ref={articleRef} className="site-article mt-9" dangerouslySetInnerHTML={{ __html: safeHtml }} />
+          <ArticleContent html={renderedHtml ?? ""} contentRef={articleRef} />
         ) : (
           <div className="mt-9 h-4 w-2/3 animate-pulse bg-[#EDF1F2]" />
         )}
 
+        {inlineHost && createPortal(<BlogContactButton placement="inline" />, inlineHost)}
+        <BlogContactButton placement="end" />
         <div className="mt-14 border-t border-[var(--site-line)] pt-8">{back}</div>
       </article>
 
