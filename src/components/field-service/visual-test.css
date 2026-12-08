@@ -1,0 +1,299 @@
+/* Only this approval route opts in. Form/modal styles remain untouched. */
+.fs-visual-test {
+  --visual-shadow: 0 16px 42px color-mix(in oklab, var(--brand-deep) 9%, transparent);
+  --visual-border: color-mix(in oklab, var(--brand) 18%, transparent);
+  --visual-wash: color-mix(in oklab, var(--brand) 4%, var(--background));
+}
+
+.fs-visual-test header {
+  background: var(--brand-deep);
+  border-bottom: 1px solid color-mix(in oklab, var(--brand-foreground) 18%, transparent);
+}
+
+.fs-visual-test #top {
+  isolation: isolate;
+  min-height: min(900px, calc(100svh - 3.85rem));
+  background: linear-gradient(118deg, var(--brand-deep) 15%, var(--brand) 100%);
+}
+
+.fs-visual-test #top::before,
+.fs-visual-test #top::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: -1;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--brand-foreground) 20%, transparent);
+}
+
+.fs-visual-test #top::before {
+  width: 720px;
+  height: 720px;
+  right: -200px;
+  top: 60px;
+  box-shadow: 0 0 0 70px color-mix(in oklab, var(--brand-foreground) 4%, transparent),
+    0 0 0 140px color-mix(in oklab, var(--brand-foreground) 3%, transparent);
+}
+
+.fs-visual-test #top::after {
+  width: 24px;
+  height: 24px;
+  right: 110px;
+  bottom: 140px;
+  background: var(--accent-amber);
+  border: none;
+  box-shadow: 0 0 0 16px color-mix(in oklab, var(--accent-amber) 12%, transparent);
+}
+
+.fs-visual-test #top > div {
+  padding-top: 64px;
+  padding-bottom: 64px;
+}
+
+.fs-visual-test #top h1 {
+  font-family: 'Chillax', 'Inter', system-ui, sans-serif;
+  max-width: 1050px;
+  font-size: clamp(3.25rem, 5.7vw, 5.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
+  color: var(--brand-foreground);
+}
+
+.fs-visual-test #top > div > p:first-child {
+  color: var(--accent-amber);
+  border-left: 3px solid var(--accent-amber);
+  padding-left: 16px;
+}
+
+.fs-visual-test #top > div > p:not(:first-child),
+.fs-visual-test #top ul {
+  color: color-mix(in oklab, var(--brand-foreground) 92%, transparent);
+}
+
+.fs-visual-test #top ul {
+  max-width: 740px;
+  gap: 14px;
+}
+
+.fs-visual-test #top li > span:first-child {
+  width: 10px;
+  height: 10px;
+  margin-top: 7px;
+  background: var(--accent-amber);
+}
+
+.fs-visual-test main button,
+.fs-visual-test main a {
+  border-radius: 6px;
+}
+
+.fs-visual-test #top button {
+  background: var(--accent-amber);
+  color: var(--brand-deep);
+  min-height: 56px;
+  padding-inline: 32px;
+  box-shadow: 0 8px 28px color-mix(in oklab, var(--brand-deep) 28%, transparent);
+}
+
+.fs-visual-test #top button:hover {
+  background: var(--brand-foreground);
+}
+
+.fs-visual-test main > section:not(#top) h2 {
+  font-family: 'Chillax', 'Inter', system-ui, sans-serif;
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+
+.fs-visual-test #servicos h2 {
+  white-space: normal;
+}
+
+.fs-visual-test #dor,
+.fs-visual-test #cases {
+  background: var(--visual-wash);
+}
+
+.fs-visual-test main .card-hover,
+.fs-visual-test #cases figure {
+  border: 1px solid var(--visual-border);
+  border-radius: 12px;
+  box-shadow: var(--visual-shadow);
+}
+
+.fs-visual-test :is(#dor, #solucao, #servicos) .grid {
+  gap: 16px;
+  background: transparent;
+  overflow: visible;
+}
+
+.fs-visual-test :is(#dor, #solucao) .card-hover > .text-xs {
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--brand);
+}
+
+.fs-visual-test #solucao .card-hover > span {
+  top: 0;
+  height: 4px;
+}
+
+.fs-visual-test #modelos,
+.fs-visual-test #contato {
+  background: linear-gradient(120deg, var(--brand-deep), var(--brand));
+}
+
+.fs-visual-test #modelos .grid {
+  gap: 20px;
+  background: transparent;
+}
+
+.fs-visual-test #modelos .card-hover {
+  background: color-mix(in oklab, var(--brand-foreground) 6%, transparent);
+  border-color: color-mix(in oklab, var(--brand-foreground) 25%, transparent);
+}
+
+.fs-visual-test :is(#modelos, #servicos) .card-hover > span {
+  width: 64px;
+  height: 64px;
+}
+
+.fs-visual-test :is(#modelos, #servicos) .card-hover > span svg {
+  width: 28px;
+  height: 28px;
+}
+
+.fs-visual-test section[aria-label="Case Lojas Mel"] {
+  background: var(--brand-deep);
+  border-block: 3px solid var(--accent-amber);
+  padding-block: 24px;
+}
+
+.fs-visual-test section[aria-label="Case Lojas Mel"] p {
+  color: var(--brand-foreground);
+}
+
+.fs-visual-test section[aria-label="Atalhos da página"] a {
+  min-height: 52px;
+  padding: 14px 28px;
+  border: 1px solid var(--visual-border);
+}
+
+.fs-visual-test #cases .grid.border {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--visual-shadow);
+}
+
+.fs-visual-test #cases .grid.grid-cols-3 .text-3xl {
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.fs-visual-test #cases .grid.grid-cols-3 .text-\[10px\] {
+  color: var(--brand-deep);
+}
+
+.fs-visual-test #cases > div > .grid {
+  background: transparent;
+  gap: 20px;
+}
+
+.fs-visual-test #faq .border-b[data-state] {
+  padding-inline: 20px;
+  margin-bottom: 12px;
+  border: 1px solid var(--visual-border);
+  border-radius: 8px;
+}
+
+@keyframes fs-visual-enter {
+  from { opacity: 0.7; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fs-visual-test main .fs-reveal-in {
+    animation: fs-visual-enter 0.45s ease-out both;
+  }
+}
+
+@media (min-width: 768px) {
+  .fs-visual-test main > section:not(#top) h2 {
+    font-size: clamp(2.75rem, 4.1vw, 3.75rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .fs-visual-test #top {
+    min-height: calc(100svh - 3.85rem);
+  }
+  .fs-visual-test #top > div {
+    padding-top: 32px;
+    padding-bottom: 32px;
+  }
+  .fs-visual-test #top h1 {
+    font-size: 2.125rem;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+  .fs-visual-test #top > div > p:first-child {
+    margin-bottom: 20px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+  }
+  .fs-visual-test #top > div > p:not(:first-child) {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .fs-visual-test #top ul {
+    margin-top: 24px;
+    font-size: 14px;
+    line-height: 1.5;
+    gap: 12px;
+  }
+  .fs-visual-test #top > div > div:last-child {
+    margin-top: 24px;
+  }
+  .fs-visual-test #top button {
+    width: 100%;
+    justify-content: center;
+  }
+  .fs-visual-test #top::before {
+    right: -480px;
+    top: -20px;
+  }
+  .fs-visual-test #top::after {
+    display: none;
+  }
+  .fs-visual-test main > section:not(#top):not([aria-label]) {
+    padding-block: 64px;
+  }
+  .fs-visual-test .card-hover,
+  .fs-visual-test #cases figure,
+  .fs-visual-test #cases .grid.border > div {
+    padding: 24px;
+  }
+  .fs-visual-test #cases .grid.grid-cols-3 {
+    gap: 8px;
+  }
+  .fs-visual-test main > section:not(#top) h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fs-visual-test main .fs-reveal,
+  .fs-visual-test main .fade-up,
+  .fs-visual-test main .card-hover {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: none;
+  }
+  .fs-visual-test main .marquee-track {
+    animation: none;
+  }
+}

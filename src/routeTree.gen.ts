@@ -31,6 +31,7 @@ import { Route as LpAlocacaoTiRouteImport } from './routes/lp.alocacao-ti'
 import { Route as LpCabeamentoRouteImport } from './routes/lp.cabeamento'
 import { Route as LpCabeamentoEstruturadoRouteImport } from './routes/lp.cabeamento-estruturado'
 import { Route as LpFieldServiceRouteImport } from './routes/lp.field-service'
+import { Route as LpFieldServiceVisualNovoRouteImport } from './routes/lp.field-service-visual-novo'
 import { Route as LpHeadsetCallcenterRouteImport } from './routes/lp.headset-callcenter'
 import { Route as LpHeadsetCallcenterPagoRouteImport } from './routes/lp.headset-callcenter-pago'
 import { Route as LpHeadsetLogitechRouteImport } from './routes/lp.headset-logitech'
@@ -175,6 +176,12 @@ const LpFieldServiceRoute = LpFieldServiceRouteImport.update({
   path: '/lp/field-service',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LpFieldServiceVisualNovoRoute =
+  LpFieldServiceVisualNovoRouteImport.update({
+    id: '/lp/field-service-visual-novo',
+    path: '/lp/field-service-visual-novo',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LpHeadsetCallcenterRoute = LpHeadsetCallcenterRouteImport.update({
   id: '/lp/headset-callcenter',
   path: '/lp/headset-callcenter',
@@ -352,6 +359,7 @@ export interface FileRoutesByFullPath {
   '/lp/cabeamento': typeof LpCabeamentoRoute
   '/lp/cabeamento-estruturado': typeof LpCabeamentoEstruturadoRoute
   '/lp/field-service': typeof LpFieldServiceRouteWithChildren
+  '/lp/field-service-visual-novo': typeof LpFieldServiceVisualNovoRoute
   '/lp/headset-callcenter': typeof LpHeadsetCallcenterRoute
   '/lp/headset-callcenter-pago': typeof LpHeadsetCallcenterPagoRoute
   '/lp/headset-logitech': typeof LpHeadsetLogitechRoute
@@ -404,6 +412,7 @@ export interface FileRoutesByTo {
   '/lp/cabeamento': typeof LpCabeamentoRoute
   '/lp/cabeamento-estruturado': typeof LpCabeamentoEstruturadoRoute
   '/lp/field-service': typeof LpFieldServiceRouteWithChildren
+  '/lp/field-service-visual-novo': typeof LpFieldServiceVisualNovoRoute
   '/lp/headset-callcenter': typeof LpHeadsetCallcenterRoute
   '/lp/headset-callcenter-pago': typeof LpHeadsetCallcenterPagoRoute
   '/lp/headset-logitech': typeof LpHeadsetLogitechRoute
@@ -458,6 +467,7 @@ export interface FileRoutesById {
   '/lp/cabeamento': typeof LpCabeamentoRoute
   '/lp/cabeamento-estruturado': typeof LpCabeamentoEstruturadoRoute
   '/lp/field-service': typeof LpFieldServiceRouteWithChildren
+  '/lp/field-service-visual-novo': typeof LpFieldServiceVisualNovoRoute
   '/lp/headset-callcenter': typeof LpHeadsetCallcenterRoute
   '/lp/headset-callcenter-pago': typeof LpHeadsetCallcenterPagoRoute
   '/lp/headset-logitech': typeof LpHeadsetLogitechRoute
@@ -512,6 +522,7 @@ export interface FileRouteTypes {
     | '/lp/cabeamento'
     | '/lp/cabeamento-estruturado'
     | '/lp/field-service'
+    | '/lp/field-service-visual-novo'
     | '/lp/headset-callcenter'
     | '/lp/headset-callcenter-pago'
     | '/lp/headset-logitech'
@@ -564,6 +575,7 @@ export interface FileRouteTypes {
     | '/lp/cabeamento'
     | '/lp/cabeamento-estruturado'
     | '/lp/field-service'
+    | '/lp/field-service-visual-novo'
     | '/lp/headset-callcenter'
     | '/lp/headset-callcenter-pago'
     | '/lp/headset-logitech'
@@ -617,6 +629,7 @@ export interface FileRouteTypes {
     | '/lp/cabeamento'
     | '/lp/cabeamento-estruturado'
     | '/lp/field-service'
+    | '/lp/field-service-visual-novo'
     | '/lp/headset-callcenter'
     | '/lp/headset-callcenter-pago'
     | '/lp/headset-logitech'
@@ -661,6 +674,7 @@ export interface RootRouteChildren {
   LpCabeamentoRoute: typeof LpCabeamentoRoute
   LpCabeamentoEstruturadoRoute: typeof LpCabeamentoEstruturadoRoute
   LpFieldServiceRoute: typeof LpFieldServiceRouteWithChildren
+  LpFieldServiceVisualNovoRoute: typeof LpFieldServiceVisualNovoRoute
   LpHeadsetCallcenterRoute: typeof LpHeadsetCallcenterRoute
   LpHeadsetCallcenterPagoRoute: typeof LpHeadsetCallcenterPagoRoute
   LpHeadsetLogitechRoute: typeof LpHeadsetLogitechRoute
@@ -829,6 +843,13 @@ declare module '@tanstack/react-router' {
       path: '/lp/field-service'
       fullPath: '/lp/field-service'
       preLoaderRoute: typeof LpFieldServiceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lp/field-service-visual-novo': {
+      id: '/lp/field-service-visual-novo'
+      path: '/lp/field-service-visual-novo'
+      fullPath: '/lp/field-service-visual-novo'
+      preLoaderRoute: typeof LpFieldServiceVisualNovoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/lp/headset-callcenter': {
@@ -1125,6 +1146,7 @@ const rootRouteChildren: RootRouteChildren = {
   LpCabeamentoRoute: LpCabeamentoRoute,
   LpCabeamentoEstruturadoRoute: LpCabeamentoEstruturadoRoute,
   LpFieldServiceRoute: LpFieldServiceRouteWithChildren,
+  LpFieldServiceVisualNovoRoute: LpFieldServiceVisualNovoRoute,
   LpHeadsetCallcenterRoute: LpHeadsetCallcenterRoute,
   LpHeadsetCallcenterPagoRoute: LpHeadsetCallcenterPagoRoute,
   LpHeadsetLogitechRoute: LpHeadsetLogitechRoute,

@@ -30,3 +30,5 @@
 - [x] Send the current-origin full article URL without query or fragment only for blog contact submissions; verify both buttons and the reserved link with intercepted requests, 145 passing tests, preserved UTMs, events and thank-you behavior, without publishing.
 - [x] Move the two Field Service shortcut buttons below the client logos, preserve their events and destinations, and verify desktop/mobile and the form without publishing; record the pre-existing thank-you route content issue.
 - [x] Move only the Lojas Mel strip below the client logos on Field Service; verify desktop/mobile order, unchanged appearance, shortcuts, form and thank-you route, deliver the report, and do not publish.
+
+- [x] Create the isolated Field Service visual experiment, verify exact content/forms and desktop/mobile behavior, intercepted submission, motion/CLS and SEO isolation; deliver report without publishing.
