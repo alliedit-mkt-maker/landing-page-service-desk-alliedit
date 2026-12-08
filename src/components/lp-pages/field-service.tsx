@@ -863,8 +863,8 @@ export function FieldServicePage() {
       <Header />
       <main>
         <Hero onCTA={openModal} />
-        <LojasMelStrip />
         <Clients />
+        <LojasMelStrip />
         <SectionShortcuts />
         <ResidenteVolante onCTA={openModal} />
         <PainScenarios selected={selectedPath} onSelect={setSelectedPath} />
