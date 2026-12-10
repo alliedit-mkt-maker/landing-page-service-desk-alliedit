@@ -43,13 +43,7 @@ async def main():
                 assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationName') == 'none'
                 await page.emulate_media(reduced_motion='no-preference')
                 print(f'check {width}: top CTA ends at {box["y"]+box["height"]:.1f}px, no overflow, reduced motion respected')
-                for value in ['1 à 4','5 à 19','20 à 49','50 +']:
-                    await page.get_by_role('button', name=value, exact=True).click()
-                    await expect(page.get_by_role('heading', name='Conte sobre sua operação.')).to_be_visible()
-                    await expect(page.locator('select[name="quantas_unidades__enderecos_voce_opera"]')).to_have_value(value)
-                    events = await page.evaluate('window.dataLayer.filter(e=>e.event==="cta_click").map(e=>e.button_name)')
-                    assert events[-1] == 'unidades_'+value, events
-                    await page.get_by_role('button',name='Fechar',exact=True).click()
+                await expect(page.get_by_role('region',name='Unidades da operação')).to_have_count(0)
                 await page.locator('#top').scroll_into_view_if_needed()
                 await cta.click()
                 await expect(page.locator('select')).to_have_value('')
@@ -68,8 +62,8 @@ async def main():
                 assert payloads[-1]['utm_source'] == 'mobile_check'
                 await expect(page.get_by_label('Primeiro nome')).to_have_value('Teste')
                 await page.get_by_role('button',name='Fechar',exact=True).click()
-                print(f'check {width}: four prefilled selectors, primary reset, intercepted payload, preserved failure inputs and UTM')
-                for section in ['dor','servicos']:
+                print(f'check {width}: no unit selector, form question retained, intercepted payload, preserved failure inputs and UTM')
+                for section in ['dor']:
                     cards = page.locator(f'#{section} [role="button"]')
                     for i in range(await cards.count()):
                         card = cards.nth(i)
@@ -88,15 +82,28 @@ async def main():
                 await page.locator('#dor [role="button"]').first.click()
                 await expect(page.get_by_role('heading',name='Conte sobre sua operação.')).to_be_visible()
                 await page.get_by_role('button',name='Fechar',exact=True).click()
-                contract = page.get_by_role('region',name='Respostas sobre o contrato')
-                for item in await contract.locator('h3').all():
-                    q = await item.inner_text()
-                    answer = await item.locator('..').locator('p').inner_text()
+                await expect(page.locator('#servicos [role="button"]')).to_have_count(0)
+                scope_cta = page.locator('#servicos').get_by_role('button',name='Falar com especialista',exact=True)
+                await expect(page.locator('#servicos button')).to_have_count(1)
+                await scope_cta.click()
+                await expect(page.get_by_role('dialog',name='Falar com especialista',exact=True)).to_be_visible()
+                events = await page.evaluate('window.dataLayer.filter(e=>e.event==="cta_click").map(e=>e.button_name)')
+                assert events[-1] == 'primary_cta'
+                await page.get_by_role('button',name='Fechar',exact=True).click()
+                await expect(page.get_by_role('region',name='Respostas sobre o contrato')).to_have_count(0)
+                for q in ['Qual o tempo médio de resposta?','Qual o SLA garantido?','Vocês levam peças de reposição ou o cliente fornece?','Vocês atendem 24h ou têm horário?']:
                     trigger = page.locator('#faq').get_by_role('button',name=q,exact=True)
                     await trigger.click()
-                    await expect(page.locator('#faq').get_by_text(answer,exact=True)).to_be_visible()
+                    await expect(trigger).to_have_attribute('aria-expanded','true')
                     await trigger.click()
-                print(f'check {width}: pain/scope cards, keyboard, alternate scenario and four exact FAQ answers')
+                await expect(page.locator('.fs-map-unit')).to_have_count(24)
+                link = page.get_by_role('region',name='Case Lojas Mel').get_by_role('link',name='Ver o case',exact=True)
+                await link.scroll_into_view_if_needed()
+                gap = await link.evaluate('(el)=>el.children[1].getBoundingClientRect().left-el.children[0].getBoundingClientRect().right')
+                assert 0 <= gap <= 4.1, gap
+                await link.screenshot(path=str(OUT/f'case-link-{width}.png'))
+                await page.locator('#servicos').screenshot(path=str(OUT/f'scope-{width}.png'))
+                print(f'check {width}: pain cards, single scope CTA, FAQ-only contract answers, 24 map points and {gap}px case-arrow gap')
                 await page.emulate_media(reduced_motion='reduce')
                 if width < 768:
                     await page.locator('#dor').scroll_into_view_if_needed()

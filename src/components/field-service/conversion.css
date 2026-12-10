@@ -15,6 +15,9 @@
 .fs-conversion .fs-map-route { stroke: var(--accent-amber); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; }
 .fs-conversion .fs-map-halo { fill: var(--accent-amber); opacity: .18; }
 .fs-conversion .fs-map-dot { fill: var(--accent-amber); }
+.fs-conversion .fs-case-link { column-gap: 4px; width: fit-content; text-decoration: none; }
+.fs-conversion .fs-case-link svg { flex: none; }
+.fs-conversion .fs-client-logos img { transform: scale(1.15); }
 .fs-conversion [role=button]:focus-visible, .fs-conversion button:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
 .fs-conversion .fs-hero button:focus-visible { outline-color: var(--brand-foreground); }
 .fs-conversion .fs-sticky { padding-bottom: max(12px, env(safe-area-inset-bottom)); }

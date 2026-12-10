@@ -27,3 +27,4 @@
 
 - Field Service compact modal styling is opt-in through ContactModal compact; keep shared LeadForm behavior and the legacy visual experiment unchanged.
 - The campaign Brazil SVG uses a proportionate Natural Earth public-domain outline, not a hand-shaped silhouette; keep routes and markers in its coordinate system.
+- Field Service scope uses one section CTA and non-interactive cards only on the campaign; keep pain-card interactions and legacy experiment unchanged.

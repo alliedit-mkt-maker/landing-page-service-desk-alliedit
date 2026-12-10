@@ -150,7 +150,7 @@ function BrazilMap() {
   return <svg className="fs-brazil-map" viewBox="0 0 400 420" fill="none" aria-hidden="true">
     <path className="fs-map-outline" d="M208.5,378.2 206.1,373.2 210.0,368.9 204.9,362.9 198.1,357.9 189.2,352.2 186.0,352.5 177.3,345.6 171.7,346.5 183.3,334.4 193.0,325.7 198.9,322.1 206.1,317.1 206.3,310.0 202.0,304.8 197.7,306.6 199.4,301.4 200.6,296.1 200.6,291.2 197.5,289.6 194.2,291.0 191.0,290.7 190.0,287.2 189.2,279.0 187.5,276.4 181.7,274.0 178.1,275.7 169.0,274.0 169.6,261.9 167.0,256.9 169.7,255.1 168.9,250.0 171.3,246.1 172.8,239.0 170.8,233.5 166.0,231.0 165.1,227.5 166.4,222.3 149.8,221.9 146.4,211.5 149.0,211.4 148.9,207.5 147.2,204.9 146.8,199.8 141.8,197.1 136.3,197.2 132.7,194.6 126.9,192.9 123.5,189.5 113.8,188.0 104.4,180.1 105.0,174.1 104.0,170.6 104.9,163.9 93.6,165.5 89.0,168.8 81.4,172.4 79.5,175.1 75.0,175.3 68.6,174.6 63.7,176.1 59.8,175.1 60.4,161.5 53.3,166.8 45.6,166.6 42.3,161.8 36.6,161.3 38.4,157.4 33.6,152.0 30.0,144.0 32.3,142.3 32.3,138.6 37.5,136.0 36.6,131.2 38.9,128.1 39.5,123.9 49.4,117.8 56.5,116.1 57.6,114.8 65.5,115.2 69.3,90.7 69.6,86.8 68.2,81.7 64.4,78.5 64.4,72.0 69.3,70.5 71.0,71.4 71.3,68.0 66.2,67.1 66.1,61.5 83.0,61.7 85.9,58.6 88.3,61.5 90.0,66.7 91.6,65.6 96.4,70.3 103.1,69.8 104.8,67.0 111.2,65.0 114.8,63.5 115.8,59.7 122.0,57.2 121.5,55.3 114.2,54.5 113.0,48.9 113.3,42.9 109.4,40.6 111.1,39.8 117.5,40.9 124.4,43.2 126.9,41.0 133.1,39.7 142.8,36.3 145.9,32.9 144.8,30.4 149.3,30.0 151.3,32.1 150.2,36.0 153.2,37.3 155.1,41.5 152.7,44.6 151.4,52.2 153.6,56.7 154.2,60.9 159.5,65.1 163.8,65.5 164.7,63.7 167.5,63.4 171.4,61.8 174.2,59.4 179.0,60.2 181.1,59.9 185.8,60.6 186.6,58.8 185.1,57.0 186.0,54.4 189.5,55.2 193.6,54.3 198.6,56.2 202.3,58.0 205.0,55.6 207.0,56.0 208.1,58.5 212.3,57.8 215.6,54.5 218.3,47.9 223.4,39.7 226.3,39.3 228.5,44.2 233.3,59.8 238.0,61.3 238.2,67.5 231.7,74.8 234.4,77.5 249.7,78.9 250.0,87.9 256.6,82.0 267.5,85.2 281.9,90.7 286.1,95.9 284.7,100.8 294.7,98.1 311.6,102.8 324.5,102.5 337.3,109.8 348.4,119.8 355.1,122.4 362.5,122.8 365.6,125.6 368.6,137.0 370.0,142.4 366.6,157.1 362.1,162.9 349.9,175.4 344.4,185.5 338.0,193.2 335.8,193.4 333.4,199.9 334.0,216.7 331.6,230.4 330.7,236.3 328.0,239.8 326.4,251.8 317.6,263.4 316.2,272.6 309.2,276.5 307.1,281.8 297.7,281.8 284.1,285.3 278.0,289.2 268.3,291.8 258.1,298.9 250.8,307.8 249.5,314.5 251.0,319.4 249.3,328.4 247.4,332.8 241.3,337.7 231.7,353.4 224.1,360.5 218.2,364.6 214.3,373.1 208.5,378.2Z" />
     <path className="fs-map-route" pathLength="1" d="M151 104 Q199 70 255 90 T368 148 Q359 211 298 246 T246 300 Q199 288 186 211 T151 104" />
-    {[[151,104],[255,90],[368,148],[298,246],[246,300],[186,211]].map(([x,y], i) => <g key={i} style={{ animationDelay: `${i}s` }} className="fs-map-unit"><circle cx={x} cy={y} r="12" className="fs-map-halo" /><circle cx={x} cy={y} r="4" className="fs-map-dot" /></g>)}
+    {[[151,104],[255,90],[368,148],[298,246],[246,300],[186,211],[65,148],[104,152],[129,80],[179,90],[211,108],[229,69],[269,117],[305,128],[337,140],[348,164],[322,186],[292,177],[260,204],[224,167],[155,163],[202,250],[271,271],[220,337]].map(([x,y], i) => <g key={i} style={{ animationDelay: `${i * .25}s` }} className="fs-map-unit"><circle cx={x} cy={y} r="9" className="fs-map-halo" /><circle cx={x} cy={y} r="3" className="fs-map-dot" /></g>)}
   </svg>;
 }
 function Hero({ onCTA }: { onCTA: () => void }) {
@@ -159,7 +159,7 @@ function Hero({ onCTA }: { onCTA: () => void }) {
       <div className="fs-hero-copy">
         <p className="fs-hero-badge text-xs font-bold uppercase tracking-[0.2em] text-accent-amber">Operação terceirizada de Field Service</p>
         <h1 className="text-balance font-black tracking-tight">Suporte de TI presencial em todas as suas unidades.</h1>
-        <p className="fs-hero-support text-brand-foreground/90">Uma operação coordenada, com SLA medido por unidade.</p>
+        <p className="fs-hero-support text-brand-foreground/90">Quem opera múltiplas unidades no Brasil não resolve com técnicos avulsos.</p>
         <button onClick={onCTA} className="fs-hero-cta inline-flex items-center justify-center gap-2 bg-accent-amber px-7 py-4 text-sm font-semibold uppercase tracking-wider text-brand-deep transition hover:bg-brand-foreground">Falar com especialista <span aria-hidden="true">↗</span></button>
       </div>
       <div className="fs-hero-map"><BrazilMap /></div>
@@ -173,17 +173,11 @@ function Hero({ onCTA }: { onCTA: () => void }) {
     </div>
   </section>;
 }
-function UnitsSelector({ onSelect }: { onSelect: (value: string) => void }) {
-  return <section aria-label="Unidades da operação" className="bg-background py-8 md:py-10"><div className="mx-auto max-w-7xl px-6 md:flex md:items-center md:justify-between md:gap-6">
-    <h2 className="mb-5 text-xl font-bold text-brand-deep md:mb-0 md:text-2xl">Quantas unidades você opera?</h2>
-    <div className="grid grid-cols-4 gap-2 md:gap-3">{["1 à 4", "5 à 19", "20 à 49", "50 +"].map((value) => <button key={value} type="button" onClick={() => onSelect(value)} className="cursor-pointer border border-brand/30 px-2 py-4 text-sm font-bold text-brand-deep transition hover:bg-brand hover:text-brand-foreground md:px-7">{value}</button>)}</div>
-  </div></section>;
-}
 function ProofNumbers() {
   return <section aria-label="Case Lojas Mel" className="bg-brand text-brand-foreground py-8 md:py-10"><div className="mx-auto max-w-7xl px-6">
     <h2 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">Um dos nossos muitos cases</h2>
     <div className="grid grid-cols-3 gap-4">{[{ v: "-40%", l: "Custo com suporte em campo" }, { v: "+5%", l: "SLA acima da meta contratual" }, { v: "96%", l: "Satisfação dos usuários" }].map((item) => <div key={item.v}><p className="text-4xl font-black tracking-tight text-accent-amber md:text-6xl">{item.v}</p><p className="mt-2 text-xs leading-relaxed md:text-sm">{item.l}</p></div>)}</div>
-    <a href="#cases" onClick={(event) => scrollToSection(event, "cases")} className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold underline underline-offset-4"><span>Ver o case</span><span className="shrink-0" aria-hidden="true">↗</span></a>
+    <a href="#cases" onClick={(event) => scrollToSection(event, "cases")} className="fs-case-link mt-6 inline-flex min-h-11 items-center text-sm font-bold"><span className="underline underline-offset-4">Ver o case</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
   </div></section>;
 }
 function scrollToSection(event: MouseEvent<HTMLAnchorElement>, targetId: string) {
@@ -249,7 +243,7 @@ function Clients() {
   }, [enhanced]);
   const loop = inView && !(enhanced && mobile) ? [...CLIENT_LOGOS, ...CLIENT_LOGOS] : [];
   return (
-    <section className="border-y border-foreground/10 bg-white py-16 overflow-hidden">
+    <section className={`${enhanced ? "fs-client-logos " : ""}border-y border-foreground/10 bg-white py-16 overflow-hidden`}>
       <div className="mx-auto max-w-7xl px-6">
         <Reveal>
           <p className="mb-10 text-center text-xs font-bold uppercase tracking-[0.25em] text-foreground/50">
@@ -322,6 +316,7 @@ function PainScenarios({
   onCard?: (title: string) => void;
   onSelect: (key: Exclude<SelectedPath, null>) => void;
 }) {
+  const enhanced = useContext(ConversionContext);
   const scenarios = [
     {
       key: "interno" as const,
@@ -383,7 +378,7 @@ function PainScenarios({
         </Reveal>
 
         <p className="mb-6 text-xs font-bold uppercase tracking-[0.25em] text-foreground/45">
-          Você pode estar reconhecendo alguns destes sinais.
+          {enhanced ? "Talvez você conheça esses sintomas:" : "Você pode estar reconhecendo alguns destes sinais."}
         </p>
         <div
           key={active.key}
@@ -405,6 +400,7 @@ function PainScenarios({
 
 /* ---------- Pillars ---------- */
 function Pillars({ onCTA, selected }: { onCTA: () => void; selected: SelectedPath }) {
+  const enhanced = useContext(ConversionContext);
   const defaultPillars = [
     {
       n: "01",
@@ -457,7 +453,7 @@ function Pillars({ onCTA, selected }: { onCTA: () => void; selected: SelectedPat
           key: "interno",
           eyebrow: "Pra quem tem equipe interna",
           headline: "O que muda quando você para de depender só do seu time interno",
-          sub: "Cobertura onde seu time não chega, custo só quando precisar e seu sênior de volta ao que importa.",
+          sub: enhanced ? "Entregue as atividades mais simples pro nosso time e foque seu time sênior nas atividades mais importantes." : "Cobertura onde seu time não chega, custo só quando precisar e seu sênior de volta ao que importa.",
           pillars: internoPillars,
         }
       : selected === "fornecedor"
@@ -523,6 +519,7 @@ function Pillars({ onCTA, selected }: { onCTA: () => void; selected: SelectedPat
 
 /* ---------- Residente x Volante ---------- */
 function ResidenteVolante({ onCTA }: { onCTA: () => void }) {
+  const enhanced = useContext(ConversionContext);
   const cards = [
     {
       tag: "Field residente",
@@ -568,11 +565,11 @@ function ResidenteVolante({ onCTA }: { onCTA: () => void }) {
             </Reveal>
           ))}
         </div>
-        <Reveal>
+        {!enhanced && <Reveal>
           <p className="mt-10 max-w-3xl text-lg text-white/85">
             Dá pra combinar os dois no mesmo contrato. E mudar o desenho quando a operação mudar.
           </p>
-        </Reveal>
+        </Reveal>}
         <Reveal>
           <div className="mt-10 flex justify-center">
             <button
@@ -589,7 +586,7 @@ function ResidenteVolante({ onCTA }: { onCTA: () => void }) {
 }
 
 /* ---------- Escopo ---------- */
-function Escopo({ onCard }: { onCard?: (title: string) => void }) {
+function Escopo({ onCTA }: { onCTA?: () => void }) {
   const items = [
     {
       icon: Wrench,
@@ -630,18 +627,17 @@ function Escopo({ onCard }: { onCard?: (title: string) => void }) {
         <div className="grid gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-5">
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.06}>
-              <div role={onCard ? "button" : undefined} tabIndex={onCard ? 0 : undefined} onClick={onCard ? () => onCard(it.title) : undefined} onKeyDown={onCard ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onCard(it.title); } } : undefined} className={`card-hover flex h-full flex-col gap-4 bg-white p-8${onCard ? " cursor-pointer text-left" : ""}`}>
+              <div className={`${onCTA ? "" : "card-hover "}flex h-full flex-col gap-4 bg-white p-8`}>
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand/20 text-brand">
                   <it.icon className="h-5 w-5" strokeWidth={1.5} />
                 </span>
                 <h3 className="text-lg font-bold leading-snug text-brand-deep">{it.title}</h3>
                 <p className="text-sm leading-relaxed text-foreground/70">{it.text}</p>
-                {onCard && <span className="mt-auto pt-4 text-xs font-semibold text-brand">Falar sobre isso <span aria-hidden="true">↗</span></span>}
               </div>
             </Reveal>
           ))}
         </div>
-
+        {onCTA && <div className="mt-12 flex justify-center"><button type="button" onClick={onCTA} className="btn-shine bg-brand px-8 py-4 text-sm font-bold uppercase tracking-wider text-brand-foreground transition hover:bg-brand-deep">Falar com especialista</button></div>}
       </div>
     </section>
   );
@@ -871,14 +867,6 @@ const FIELD_SERVICE_FAQS = [
     },
   ];
 
-function ContractAnswers() {
-  const questions = ["Qual o tempo médio de resposta?", "Qual o SLA garantido?", "Vocês levam peças de reposição ou o cliente fornece?", "Vocês atendem 24h ou têm horário?"];
-  return <section aria-label="Respostas sobre o contrato" className="border-y border-brand/15 bg-muted py-10"><div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-4">{questions.map((question) => {
-    const faq = FIELD_SERVICE_FAQS.find((item) => item.q === question);
-    return faq ? <div key={faq.q}><h3 className="text-base font-bold text-brand-deep">{faq.q}</h3><p className="mt-3 text-sm leading-relaxed text-foreground/70">{faq.a}</p></div> : null;
-  })}</div></section>;
-}
-
 /* ---------- FAQ ---------- */
 function FAQ({ onCTA }: { onCTA: () => void }) {
 
@@ -997,7 +985,6 @@ export function FieldServicePage() {
       <Header />
       <main>
         {enhanced ? <Hero onCTA={openModal} /> : <LegacyHero onCTA={openModal} />}
-        {enhanced && <UnitsSelector onSelect={(value) => openSpecificModal(`unidades_${value}`, value)} />}
         {enhanced && <ProofNumbers />}
         <Clients />
         {!enhanced && <LojasMelStrip />}
@@ -1005,8 +992,7 @@ export function FieldServicePage() {
         <ResidenteVolante onCTA={openModal} />
         <PainScenarios selected={selectedPath} onSelect={setSelectedPath} {...(enhanced ? { onCard: openCard } : {})} />
         <Pillars onCTA={openModal} selected={selectedPath} />
-        {enhanced && <ContractAnswers />}
-        <Escopo {...(enhanced ? { onCard: openCard } : {})} />
+        <Escopo {...(enhanced ? { onCTA: openModal } : {})} />
 
         <WhyUs onCTA={openModal} />
         <FeaturedCase onCTA={openModal} />

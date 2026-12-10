@@ -37,3 +37,4 @@
 - [ ] Confirm Field Service mobile TBT below 300 ms on the published production version; local development Lighthouse measured 740 ms with existing GTM/third-party tags intact. Publication and tracking changes are not authorized in this request.
 
 - [x] Refine the Field Service campaign hero/map, case heading/link, redundant shortcuts and compact contact modal; verify mobile/desktop, unchanged submission and isolated experiment without publishing.
+- [x] Apply the requested Field Service copy, map markers, logo size, case arrow and single scope CTA; remove the approved unit selector, verify the retained form question and FAQ-only answers on mobile/desktop, preserve the experiment; production build and 145 tests passed without publishing.
