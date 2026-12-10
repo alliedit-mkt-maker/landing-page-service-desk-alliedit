@@ -35,3 +35,5 @@
 - [x] Redesign only the Field Service campaign for mobile conversion; desktop/375 x 667 selectors, cards, sticky visibility, intercepted failure payload, FAQ reuse and visual experiment isolation verified; production build and 145 existing tests passed.
 
 - [ ] Confirm Field Service mobile TBT below 300 ms on the published production version; local development Lighthouse measured 740 ms with existing GTM/third-party tags intact. Publication and tracking changes are not authorized in this request.
+
+- [x] Refine the Field Service campaign hero/map, case heading/link, redundant shortcuts and compact contact modal; verify mobile/desktop, unchanged submission and isolated experiment without publishing.

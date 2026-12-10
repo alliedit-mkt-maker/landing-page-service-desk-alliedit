@@ -24,3 +24,6 @@
 
 - Field Service visual experiments reuse FieldServicePage with legacy markup; campaign conversion features and styles opt in only on /lp/field-service so the experiment and other routes remain unchanged.
 - LeadForm initial question values are optional and validated against existing options; preserve submission, masking, attribution and thank-you logic for every caller.
+
+- Field Service compact modal styling is opt-in through ContactModal compact; keep shared LeadForm behavior and the legacy visual experiment unchanged.
+- The campaign Brazil SVG uses a proportionate Natural Earth public-domain outline, not a hand-shaped silhouette; keep routes and markers in its coordinate system.

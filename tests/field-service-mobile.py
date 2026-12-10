@@ -32,6 +32,10 @@ async def main():
                 cta = page.locator('#top').get_by_role('button', name='Falar com especialista')
                 box = await cta.bounding_box()
                 assert box['y'] + box['height'] <= height, box
+                hero = await page.locator('#top').bounding_box()
+                assert hero['y'] + hero['height'] <= height, hero
+                await expect(page.get_by_role('region',name='Atalhos da página')).to_have_count(0)
+                await expect(page.get_by_role('heading',name='Um dos nossos muitos cases',exact=True)).to_be_visible()
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 await page.screenshot(path=str(OUT/f'top-{width}.png'))
                 assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationDuration') == '6s'
@@ -49,6 +53,10 @@ async def main():
                 await page.locator('#top').scroll_into_view_if_needed()
                 await cta.click()
                 await expect(page.locator('select')).to_have_value('')
+                dialog = page.get_by_role('dialog',name='Falar com especialista',exact=True)
+                await expect(dialog).to_be_visible()
+                metrics = await dialog.evaluate('(el)=>({scroll:el.scrollHeight,client:el.clientHeight})')
+                assert metrics['scroll'] <= metrics['client'], metrics
                 await page.get_by_label('Primeiro nome').fill('Teste')
                 await page.get_by_label('E-MAIL CORPORATIVO').fill('teste@example.com')
                 await page.get_by_label('WHATSAPP').fill('11987654321')
@@ -108,7 +116,8 @@ async def main():
                     print('check mobile: sticky CTA opens and hides at contact/top; twelve static logos, no reveal transition')
                 else:
                     await expect(page.locator('.fs-sticky')).to_have_count(0)
-                    await page.get_by_role('region',name='Atalhos da página').get_by_role('link',name='Ver o case').click()
+                    await expect(page.get_by_role('region',name='Atalhos da página')).to_have_count(0)
+                    await page.get_by_role('region',name='Case Lojas Mel').get_by_role('link',name='Ver o case').click()
                     await expect(page).to_have_url(BASE+'/lp/field-service?utm_source=mobile_check#cases')
                 await page.goto(BASE+'/lp/field-service-visual-novo',wait_until='domcontentloaded')
                 await expect(page.locator('.fs-visual-test')).to_be_visible()

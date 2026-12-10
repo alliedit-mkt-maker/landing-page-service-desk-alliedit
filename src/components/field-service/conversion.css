@@ -2,10 +2,10 @@
 .fs-conversion .fs-hero {
   background: radial-gradient(ellipse at 85% 30%, var(--brand), transparent 65%), var(--brand-deep);
 }
-.fs-conversion .fs-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; padding-block: 64px; align-items: center; }
+.fs-conversion .fs-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; padding-block: 48px; align-items: center; }
 .fs-conversion .fs-hero-copy { grid-column: 1; grid-row: 1; }
-.fs-conversion .fs-hero-badge { margin-bottom: 24px; }
-.fs-conversion .fs-hero h1 { font-size: clamp(2.75rem, 4.5vw, 4.25rem); line-height: 1.08; }
+.fs-conversion .fs-hero-badge { margin-bottom: 16px; }
+.fs-conversion .fs-hero h1 { font-size: clamp(2.5rem, 3.8vw, 3.75rem); line-height: 1.08; }
 .fs-conversion .fs-hero-support { margin-top: 24px; font-size: 18px; line-height: 1.6; max-width: 640px; }
 .fs-conversion .fs-hero-cta { margin-top: 28px; min-height: 54px; border-radius: 4px; }
 .fs-conversion .fs-hero-map { grid-column: 2; grid-row: 1 / span 2; }
@@ -26,13 +26,13 @@
 }
 @media (max-width: 767px) {
   .fs-conversion .fs-hero { min-height: 0; }
-  .fs-conversion .fs-hero-grid { display: flex; flex-direction: column; gap: 20px; padding-block: 28px; align-items: stretch; }
+  .fs-conversion .fs-hero-grid { display: flex; flex-direction: column; gap: 16px; padding-block: 24px; align-items: stretch; }
   .fs-conversion .fs-hero-badge { font-size: 10px; letter-spacing: .14em; margin-bottom: 16px; }
   .fs-conversion .fs-hero h1 { font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
   .fs-conversion .fs-hero-support { margin-top: 16px; font-size: 15px; line-height: 1.5; }
   .fs-conversion .fs-hero-cta { margin-top: 20px; width: 100%; }
-  .fs-conversion .fs-hero-map { height: 140px; text-align: center; }
-  .fs-conversion .fs-brazil-map { height: 140px; width: auto; margin-inline: auto; }
+  .fs-conversion .fs-hero-map { height: 108px; text-align: center; }
+  .fs-conversion .fs-brazil-map { height: 108px; width: auto; margin-inline: auto; }
   .fs-conversion .fs-hero-points { font-size: 13px; line-height: 1.5; }
   html.js .fs-conversion .fs-reveal, html.js .fs-conversion .fs-reveal-in, .fs-conversion .fade-up { opacity: 1; transform: none; transition: none; animation: none; }
   .fs-conversion .card-hover { transition: none; }
@@ -44,4 +44,24 @@
 @media (prefers-reduced-motion: reduce) {
   .fs-conversion .fs-map-route, .fs-conversion .fs-map-unit { animation: none; }
   html.js .fs-conversion .fs-reveal { opacity: 1; transform: none; }
+}
+
+/* Compact form is opt-in on the campaign, never the visual experiment. */
+.fs-contact-compact { padding: 24px; max-height: calc(100dvh - 32px); }
+.fs-contact-compact > p:first-of-type { margin-bottom: 8px; padding-right: 28px; }
+.fs-contact-compact h3 { font-size: 26px; }
+.fs-contact-compact > h3 + p { margin-bottom: 20px; }
+.fs-contact-compact .hubspot-form-wrapper { min-height: 0; }
+.fs-contact-compact .hs-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.fs-contact-compact .hs-form-field { min-width: 0; margin-bottom: 0; }
+.fs-contact-compact .hs-form-field:nth-of-type(5), .fs-contact-compact .hs-submit, .fs-contact-compact [role="alert"] { grid-column: 1 / -1; }
+.fs-contact-compact > p:last-child { padding-top: 16px; }
+.fs-contact-compact .hs-submit { margin-top: 0; }
+@media (max-width: 767px) {
+  .fs-contact-compact { padding: 20px; }
+  .fs-contact-compact h3 { font-size: 23px; }
+  .fs-contact-compact > h3 + p { margin-bottom: 14px; }
+  .fs-contact-compact .hs-form { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .fs-contact-compact .hs-form-field > label { margin-bottom: 4px; letter-spacing: .06em; }
+  .fs-contact-compact > p:last-child { padding-top: 12px; }
 }

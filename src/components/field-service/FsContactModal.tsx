@@ -4,11 +4,11 @@ import { X } from "lucide-react";
 import { captureUtms } from "@/components/field-service/fs-tracking";
 import { LeadForm } from "@/components/forms/LeadForm";
 
-type Props = { open: boolean; onClose: () => void; initialUnits?: string | undefined };
+type Props = { open: boolean; onClose: () => void; initialUnits?: string | undefined; compact?: boolean };
 
 const FORM_ID = "850c4f3f-e264-4cad-920d-26f30bf93cf6";
 
-export function ContactModal({ open, onClose, initialUnits }: Props) {
+export function ContactModal({ open, onClose, initialUnits, compact = false }: Props) {
   const [thanks, setThanks] = useState(false);
   const [submittedPageUrl, setSubmittedPageUrl] = useState("");
 
@@ -33,7 +33,10 @@ export function ContactModal({ open, onClose, initialUnits }: Props) {
           onClick={onClose}
         >
           <div
-            className="fade-up relative w-full max-w-xl bg-white p-8 md:p-10 max-h-[90vh] overflow-y-auto"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Falar com especialista"
+            className={`fade-up relative w-full max-w-xl bg-white p-8 md:p-10 max-h-[90vh] overflow-y-auto${compact ? " fs-contact-compact" : ""}`}
             onClick={(e) => e.stopPropagation()}
           >
             <button
