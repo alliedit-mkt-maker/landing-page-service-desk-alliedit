@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState, type MouseEvent } from "react";
+import { Suspense, lazy, useEffect, useState, useRef, createContext, useContext, type ComponentProps, type MouseEvent } from "react";
 import {
   Accordion,
   AccordionContent,
@@ -15,7 +15,31 @@ import {
   Quote,
 } from "lucide-react";
 
-import { Reveal, useInViewOnce } from "@/components/field-service/FsReveal";
+import { Reveal as OriginalReveal, useInViewOnce } from "@/components/field-service/FsReveal";
+
+import { useRouterState } from "@tanstack/react-router";
+import "@/components/field-service/conversion.css";
+
+const ConversionContext = createContext(false);
+function Reveal(props: ComponentProps<typeof OriginalReveal>) {
+  const enhanced = useContext(ConversionContext);
+  return enhanced ? <ConversionReveal {...props} /> : <OriginalReveal {...props} />;
+}
+function ConversionReveal({ children, delay = 0, className, as: Comp = "div" }: ComponentProps<typeof OriginalReveal>) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") { setShown(true); return; }
+    const io = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return <Comp ref={ref as never} className={`fs-reveal${shown ? " fs-reveal-in" : ""}${className ? ` ${className}` : ""}`} style={delay ? { transitionDelay: `${delay}s` } : undefined}>{children}</Comp>;
+}
 
 const ContactModal = lazy(() =>
   import("@/components/field-service/FsContactModal").then((m) => ({ default: m.ContactModal })),
@@ -78,7 +102,7 @@ function Header() {
 }
 
 /* ---------- Hero ---------- */
-function Hero({ onCTA }: { onCTA: () => void }) {
+function LegacyHero({ onCTA }: { onCTA: () => void }) {
   return (
     <section
       id="top"
@@ -121,6 +145,80 @@ function Hero({ onCTA }: { onCTA: () => void }) {
 }
 
 
+/* ---------- Mobile-first hero ---------- */
+function BrazilMap() {
+  return <svg className="fs-brazil-map" viewBox="0 0 400 420" fill="none" aria-hidden="true">
+    <path className="fs-map-outline" d="M96 42 125 48 144 29 163 43 178 32 184 53 207 64 230 65 244 83 271 86 291 106 328 108 344 132 355 154 350 183 337 199 330 226 310 246 300 268 278 280 269 305 246 326 232 352 214 373 196 399 183 385 187 361 169 342 159 320 146 298 150 275 132 258 118 254 107 231 85 222 64 226 42 209 43 185 30 167 39 145 44 123 60 118 56 95 75 79 80 58Z" />
+    <path className="fs-map-route" pathLength="1" d="M96 145 Q138 113 188 137 T305 151 Q329 207 265 240 T204 326 Q161 300 137 231 T96 145" />
+    {[[96,145],[188,137],[305,151],[265,240],[204,326],[137,231]].map(([x,y], i) => <g key={i} style={{ animationDelay: `${i}s` }} className="fs-map-unit"><circle cx={x} cy={y} r="12" className="fs-map-halo" /><circle cx={x} cy={y} r="4" className="fs-map-dot" /></g>)}
+  </svg>;
+}
+function Hero({ onCTA }: { onCTA: () => void }) {
+  return <section id="top" className="fs-hero relative overflow-hidden bg-brand-deep text-brand-foreground">
+    <div className="fs-hero-grid mx-auto max-w-7xl px-6">
+      <div className="fs-hero-copy">
+        <p className="fs-hero-badge text-xs font-bold uppercase tracking-[0.2em] text-accent-amber">Operação terceirizada de Field Service</p>
+        <h1 className="text-balance font-black tracking-tight">Manutenção e suporte de TI presencial, em todas as suas unidades.</h1>
+        <p className="fs-hero-support text-brand-foreground/90">Quem opera 5, 20 ou 100 endereços não resolve TI com técnico avulso. A Allied IT coloca o técnico certo, no lugar certo, com SLA medido por unidade.</p>
+        <button onClick={onCTA} className="fs-hero-cta inline-flex items-center justify-center gap-2 bg-accent-amber px-7 py-4 text-sm font-semibold uppercase tracking-wider text-brand-deep transition hover:bg-brand-foreground">Falar com especialista <span aria-hidden="true">↗</span></button>
+      </div>
+      <div className="fs-hero-map"><BrazilMap /></div>
+      <ul className="fs-hero-points grid gap-3 text-sm text-brand-foreground/90">
+        {[
+          "Técnicos posicionados por região, residentes ou volantes conforme o volume de cada unidade",
+          "Equipes que conhecem o seu setor: varejo, hotelaria, saúde, farma, logística",
+          "Dashboard em tempo real: quem fez o quê, quando e em qual unidade",
+        ].map((text) => <li key={text} className="flex items-start gap-3"><span className="mt-1.5 size-2 shrink-0 rounded-full bg-accent-amber" /><span>{text}</span></li>)}
+      </ul>
+    </div>
+  </section>;
+}
+function UnitsSelector({ onSelect }: { onSelect: (value: string) => void }) {
+  return <section aria-label="Unidades da operação" className="bg-background py-8 md:py-10"><div className="mx-auto max-w-7xl px-6 md:flex md:items-center md:justify-between md:gap-6">
+    <h2 className="mb-5 text-xl font-bold text-brand-deep md:mb-0 md:text-2xl">Quantas unidades você opera?</h2>
+    <div className="grid grid-cols-4 gap-2 md:gap-3">{["1 à 4", "5 à 19", "20 à 49", "50 +"].map((value) => <button key={value} type="button" onClick={() => onSelect(value)} className="cursor-pointer border border-brand/30 px-2 py-4 text-sm font-bold text-brand-deep transition hover:bg-brand hover:text-brand-foreground md:px-7">{value}</button>)}</div>
+  </div></section>;
+}
+function ProofNumbers() {
+  return <section aria-label="Case Lojas Mel" className="bg-brand text-brand-foreground py-8 md:py-10"><div className="mx-auto max-w-7xl px-6">
+    <div className="grid grid-cols-3 gap-4">{[{ v: "-40%", l: "Custo com suporte em campo" }, { v: "+5%", l: "SLA acima da meta contratual" }, { v: "96%", l: "Satisfação dos usuários" }].map((item) => <div key={item.v}><p className="text-4xl font-black tracking-tight text-accent-amber md:text-6xl">{item.v}</p><p className="mt-2 text-xs leading-relaxed md:text-sm">{item.l}</p></div>)}</div>
+    <a href="#cases" onClick={(event) => scrollToSection(event, "cases")} className="mt-6 inline-flex min-h-11 items-center gap-3 text-sm font-bold underline underline-offset-4">Ver o case <span aria-hidden="true">↗</span></a>
+  </div></section>;
+}
+function scrollToSection(event: MouseEvent<HTMLAnchorElement>, targetId: string) {
+  const target = document.getElementById(targetId);
+  if (!target) return;
+  event.preventDefault();
+  target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+  history.replaceState(null, "", `#${targetId}`);
+}
+function StickyMobile({ onCTA }: { onCTA: () => void }) {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 767px)");
+    let io: IntersectionObserver | undefined;
+    const connect = () => {
+      io?.disconnect(); setVisible(false);
+      if (!media.matches) return;
+      const hero = document.getElementById("top");
+      const contact = document.getElementById("contato");
+      if (!hero || !contact) return;
+      let pastHero = false, contactVisible = false;
+      io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.target === hero) pastHero = !entry.isIntersecting && entry.boundingClientRect.bottom <= 0;
+          if (entry.target === contact) contactVisible = entry.isIntersecting;
+        }
+        setVisible(pastHero && !contactVisible);
+      });
+      io.observe(hero); io.observe(contact);
+    };
+    connect(); media.addEventListener("change", connect);
+    return () => { io?.disconnect(); media.removeEventListener("change", connect); };
+  }, []);
+  return visible ? <div className="fs-sticky fixed inset-x-0 bottom-0 z-50 border-t border-brand/20 bg-background px-4 pt-3 md:hidden"><button type="button" onClick={onCTA} className="w-full bg-brand py-4 text-sm font-bold text-brand-foreground">Falar com especialista</button></div> : null;
+}
+
 /* ---------- Lojas Mel proof strip ---------- */
 function LojasMelStrip() {
   return (
@@ -136,10 +234,19 @@ function LojasMelStrip() {
 
 /* ---------- Clients (marquee) ---------- */
 function Clients() {
+  const enhanced = useContext(ConversionContext);
   // Logos are only requested once the strip approaches the viewport,
   // keeping them out of the initial page load.
   const { ref, inView } = useInViewOnce<HTMLDivElement>("200px");
-  const loop = inView ? [...CLIENT_LOGOS, ...CLIENT_LOGOS] : [];
+  const [mobile, setMobile] = useState(false);
+  useEffect(() => {
+    if (!enhanced) return;
+    const media = window.matchMedia("(max-width: 767px)");
+    const update = () => setMobile(media.matches);
+    update(); media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, [enhanced]);
+  const loop = inView && !(enhanced && mobile) ? [...CLIENT_LOGOS, ...CLIENT_LOGOS] : [];
   return (
     <section className="border-y border-foreground/10 bg-white py-16 overflow-hidden">
       <div className="mx-auto max-w-7xl px-6">
@@ -150,7 +257,8 @@ function Clients() {
         </Reveal>
       </div>
       <div ref={ref} className="relative min-h-16">
-        <div className="marquee-track flex gap-16 w-max">
+        {enhanced && <div className="grid grid-cols-3 gap-x-5 gap-y-6 px-6 md:hidden">{CLIENT_LOGOS.slice(0, 12).map((logo, i) => <div key={i} className="flex h-12 items-center justify-center"><img src={logo.url} alt="" width="128" height="48" loading="lazy" decoding="async" className="max-h-10 w-full object-contain grayscale opacity-60" /></div>)}</div>}
+        <div className={`${enhanced ? "hidden md:flex " : "flex "}marquee-track gap-16 w-max`}>
           {loop.map((logo, i) => (
             <div key={i} className="flex items-center justify-center h-16 w-32 flex-shrink-0">
               <img
@@ -158,7 +266,7 @@ function Clients() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className="max-h-12 max-w-full object-contain grayscale opacity-60 transition duration-300 hover:grayscale-0 hover:opacity-100"
+                className={`max-h-12 max-w-full object-contain grayscale opacity-60${enhanced ? "" : " transition duration-300 hover:grayscale-0 hover:opacity-100"}`}
               />
             </div>
           ))}
@@ -207,8 +315,10 @@ export type SelectedPath = "interno" | "fornecedor" | null;
 function PainScenarios({
   selected,
   onSelect,
+  onCard,
 }: {
   selected: SelectedPath;
+  onCard?: (title: string) => void;
   onSelect: (key: Exclude<SelectedPath, null>) => void;
 }) {
   const scenarios = [
@@ -279,10 +389,11 @@ function PainScenarios({
           className="fade-up grid gap-px bg-foreground/15 sm:grid-cols-2 lg:grid-cols-4"
         >
           {active.cards.map((c) => (
-            <div key={c.n} className="card-hover flex h-full flex-col gap-4 bg-white p-8">
+            <div key={c.n} role={onCard ? "button" : undefined} tabIndex={onCard ? 0 : undefined} onClick={onCard ? () => onCard(c.title) : undefined} onKeyDown={onCard ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onCard(c.title); } } : undefined} className={`card-hover flex h-full flex-col gap-4 bg-white p-8${onCard ? " cursor-pointer text-left" : ""}`}>
               <div className="text-xs font-bold tracking-wider text-accent-amber">{c.n}</div>
               <h3 className="text-lg font-bold leading-snug text-brand-deep">{c.title}</h3>
               <p className="text-sm leading-relaxed text-foreground/70">{c.text}</p>
+              {onCard && <span className="mt-auto pt-4 text-xs font-semibold text-brand">Falar sobre isso <span aria-hidden="true">↗</span></span>}
             </div>
           ))}
         </div>
@@ -477,7 +588,7 @@ function ResidenteVolante({ onCTA }: { onCTA: () => void }) {
 }
 
 /* ---------- Escopo ---------- */
-function Escopo() {
+function Escopo({ onCard }: { onCard?: (title: string) => void }) {
   const items = [
     {
       icon: Wrench,
@@ -518,12 +629,13 @@ function Escopo() {
         <div className="grid gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-5">
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.06}>
-              <div className="card-hover flex h-full flex-col gap-4 bg-white p-8">
+              <div role={onCard ? "button" : undefined} tabIndex={onCard ? 0 : undefined} onClick={onCard ? () => onCard(it.title) : undefined} onKeyDown={onCard ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onCard(it.title); } } : undefined} className={`card-hover flex h-full flex-col gap-4 bg-white p-8${onCard ? " cursor-pointer text-left" : ""}`}>
                 <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-brand/20 text-brand">
                   <it.icon className="h-5 w-5" strokeWidth={1.5} />
                 </span>
                 <h3 className="text-lg font-bold leading-snug text-brand-deep">{it.title}</h3>
                 <p className="text-sm leading-relaxed text-foreground/70">{it.text}</p>
+                {onCard && <span className="mt-auto pt-4 text-xs font-semibold text-brand">Falar sobre isso <span aria-hidden="true">↗</span></span>}
               </div>
             </Reveal>
           ))}
@@ -723,9 +835,7 @@ function FeaturedCase({ onCTA }: { onCTA: () => void }) {
   );
 }
 
-/* ---------- FAQ ---------- */
-function FAQ({ onCTA }: { onCTA: () => void }) {
-  const faqs = [
+const FIELD_SERVICE_FAQS = [
     {
       q: "Qual o tempo médio de resposta?",
       a: "Parametrizado por contrato e por unidade, conforme a criticidade. Incidente crítico tem prioridade de rota. O número exato é desenhado com você no escopo.",
@@ -760,6 +870,18 @@ function FAQ({ onCTA }: { onCTA: () => void }) {
     },
   ];
 
+function ContractAnswers() {
+  const questions = ["Qual o tempo médio de resposta?", "Qual o SLA garantido?", "Vocês levam peças de reposição ou o cliente fornece?", "Vocês atendem 24h ou têm horário?"];
+  return <section aria-label="Respostas sobre o contrato" className="border-y border-brand/15 bg-muted py-10"><div className="mx-auto grid max-w-7xl gap-8 px-6 md:grid-cols-4">{questions.map((question) => {
+    const faq = FIELD_SERVICE_FAQS.find((item) => item.q === question);
+    return faq ? <div key={faq.q}><h3 className="text-base font-bold text-brand-deep">{faq.q}</h3><p className="mt-3 text-sm leading-relaxed text-foreground/70">{faq.a}</p></div> : null;
+  })}</div></section>;
+}
+
+/* ---------- FAQ ---------- */
+function FAQ({ onCTA }: { onCTA: () => void }) {
+
+
   return (
     <section id="faq" className="bg-white py-24">
       <div className="mx-auto max-w-4xl px-6">
@@ -772,7 +894,7 @@ function FAQ({ onCTA }: { onCTA: () => void }) {
         </Reveal>
         <Reveal>
           <Accordion type="single" collapsible className="w-full">
-            {faqs.map((f, i) => (
+            {FIELD_SERVICE_FAQS.map((f, i) => (
               <AccordionItem key={i} value={`item-${i}`} className="border-b border-foreground/15">
                 <AccordionTrigger className="text-left text-base font-semibold text-brand-deep hover:no-underline">
                   {f.q}
@@ -846,30 +968,44 @@ function Footer() {
 }
 
 export function FieldServicePage() {
+  const enhanced = useRouterState({ select: (state) => state.location.pathname === "/lp/field-service" });
+  const [initialUnits, setInitialUnits] = useState<string | undefined>();
   const [open, setOpen] = useState(false);
   const [selectedPath, setSelectedPath] = useState<SelectedPath>("interno");
   const openModal = () => {
+    setInitialUnits(undefined);
     pushDataLayer({ event: "cta_click", button_name: "primary_cta" });
     pushDataLayer({ event: "modal_open", modal_name: "lead_form" });
     setOpen(true);
   };
 
+  const openSpecificModal = (buttonName: string, units?: string) => {
+    pushDataLayer({ event: "cta_click", button_name: buttonName });
+    pushDataLayer({ event: "modal_open", modal_name: "lead_form" });
+    setInitialUnits(units);
+    setOpen(true);
+  };
+  const openCard = (title: string) => openSpecificModal(`card_${title}`);
   useEffect(() => {
     captureUtms();
   }, []);
 
   return (
-    <div className="min-h-screen bg-white font-sans antialiased text-foreground">
+    <ConversionContext.Provider value={enhanced}>
+    <div className={`${enhanced ? "fs-conversion " : ""}min-h-screen bg-white font-sans antialiased text-foreground`}>
       <Header />
       <main>
-        <Hero onCTA={openModal} />
+        {enhanced ? <Hero onCTA={openModal} /> : <LegacyHero onCTA={openModal} />}
+        {enhanced && <UnitsSelector onSelect={(value) => openSpecificModal(`unidades_${value}`, value)} />}
+        {enhanced && <ProofNumbers />}
         <Clients />
-        <LojasMelStrip />
+        {!enhanced && <LojasMelStrip />}
         <SectionShortcuts />
         <ResidenteVolante onCTA={openModal} />
-        <PainScenarios selected={selectedPath} onSelect={setSelectedPath} />
+        <PainScenarios selected={selectedPath} onSelect={setSelectedPath} {...(enhanced ? { onCard: openCard } : {})} />
         <Pillars onCTA={openModal} selected={selectedPath} />
-        <Escopo />
+        {enhanced && <ContractAnswers />}
+        <Escopo {...(enhanced ? { onCard: openCard } : {})} />
 
         <WhyUs onCTA={openModal} />
         <FeaturedCase onCTA={openModal} />
@@ -877,9 +1013,11 @@ export function FieldServicePage() {
         <FinalCTA onCTA={openModal} />
       </main>
       <Footer />
+      {enhanced && <StickyMobile onCTA={() => openSpecificModal("sticky_mobile")} />}
       <Suspense fallback={null}>
-        <ContactModal open={open} onClose={() => setOpen(false)} />
+        <ContactModal open={open} onClose={() => setOpen(false)} initialUnits={initialUnits} />
       </Suspense>
     </div>
+    </ConversionContext.Provider>
   );
 }

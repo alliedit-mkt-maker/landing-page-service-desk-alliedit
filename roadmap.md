@@ -32,3 +32,6 @@
 - [x] Move only the Lojas Mel strip below the client logos on Field Service; verify desktop/mobile order, unchanged appearance, shortcuts, form and thank-you route, deliver the report, and do not publish.
 
 - [x] Create the isolated Field Service visual experiment, verify exact content/forms and desktop/mobile behavior, intercepted submission, motion/CLS and SEO isolation; deliver report without publishing.
+- [x] Redesign only the Field Service campaign for mobile conversion; desktop/375 x 667 selectors, cards, sticky visibility, intercepted failure payload, FAQ reuse and visual experiment isolation verified; production build and 145 existing tests passed.
+
+- [ ] Confirm Field Service mobile TBT below 300 ms on the published production version; local development Lighthouse measured 740 ms with existing GTM/third-party tags intact. Publication and tracking changes are not authorized in this request.

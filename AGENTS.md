@@ -22,4 +22,5 @@
 - Campaign landing pages show a non-clickable top logo: LP `SiteHeader` renders a plain image and LP bodies pass `logoLink={false}` to `SiteNavbar`, whose default stays linked so institutional pages keep their home link.
 - "Trabalhe Conosco" in the footer opens `CareersInfoModal` (email instructions) while `careersPopupEnabled` is false and no `?candidatura=teste`; that single flag switches it back to the form modal, keeping the form and endpoint untouched.
 
-- Field Service visual experiments render the original FieldServicePage under a route-only scoped stylesheet; never fork campaign content or modify shared form/tracking for a visual test.
+- Field Service visual experiments reuse FieldServicePage with legacy markup; campaign conversion features and styles opt in only on /lp/field-service so the experiment and other routes remain unchanged.
+- LeadForm initial question values are optional and validated against existing options; preserve submission, masking, attribution and thank-you logic for every caller.

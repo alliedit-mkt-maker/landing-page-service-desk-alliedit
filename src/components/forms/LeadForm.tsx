@@ -9,6 +9,7 @@ const SUBMIT_ERROR = "Não foi possível enviar agora. Tente de novo em instante
 
 type LeadFormProps = {
   formId?: string;
+  initialValues?: Record<string, string> | undefined;
   product?: string;
   source?: string;
   formName?: string;
@@ -16,7 +17,7 @@ type LeadFormProps = {
   onSubmitted: (pageUrl: string) => void;
 };
 
-export function LeadForm({ formId, product, source, formName, onSubmitted, submissionOrigin }: LeadFormProps) {
+export function LeadForm({ formId, product, source, formName, onSubmitted, submissionOrigin, initialValues }: LeadFormProps) {
   const activeFormId = formId || DEFAULT_FORM_ID;
   const definition = getLeadForm(activeFormId);
   const formRef = useRef<HTMLFormElement>(null);
@@ -108,7 +109,7 @@ export function LeadForm({ formId, product, source, formName, onSubmitted, submi
             {question.label}
             {question.required && <span className="hs-form-required" aria-hidden="true">*</span>}
           </label>
-          <select id={`${id}-${question.name}`} name={question.name} required={question.required} defaultValue="">
+          <select id={`${id}-${question.name}`} name={question.name} required={question.required} defaultValue={question.options.includes(initialValues?.[question.name] ?? "") ? initialValues?.[question.name] : ""}>
             <option value="" disabled>Selecione</option>
             {question.options.map((option) => <option key={option} value={option}>{option}</option>)}
           </select>

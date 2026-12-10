@@ -4,11 +4,11 @@ import { X } from "lucide-react";
 import { captureUtms } from "@/components/field-service/fs-tracking";
 import { LeadForm } from "@/components/forms/LeadForm";
 
-type Props = { open: boolean; onClose: () => void };
+type Props = { open: boolean; onClose: () => void; initialUnits?: string | undefined };
 
 const FORM_ID = "850c4f3f-e264-4cad-920d-26f30bf93cf6";
 
-export function ContactModal({ open, onClose }: Props) {
+export function ContactModal({ open, onClose, initialUnits }: Props) {
   const [thanks, setThanks] = useState(false);
   const [submittedPageUrl, setSubmittedPageUrl] = useState("");
 
@@ -58,6 +58,7 @@ export function ContactModal({ open, onClose }: Props) {
               <LeadForm
                 formId={FORM_ID}
                 source="field_service"
+                initialValues={initialUnits ? { quantas_unidades__enderecos_voce_opera: initialUnits } : undefined}
                 onSubmitted={(pageUrl) => {
                   setSubmittedPageUrl(pageUrl);
                   setTimeout(() => {

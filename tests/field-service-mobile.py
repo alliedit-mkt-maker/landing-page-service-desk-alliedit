@@ -1,0 +1,129 @@
+"""Run with python3 tests/field-service-mobile.py; all lead POSTs are intercepted."""
+import asyncio
+import json
+import os
+from pathlib import Path
+from playwright.async_api import async_playwright, expect
+
+BASE = os.environ.get('APP_URL', 'http://localhost:8080')
+OUT = Path('/tmp/browser/field-service-mobile')
+OUT.mkdir(parents=True, exist_ok=True)
+expect.set_options(timeout=20000)
+
+async def main():
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        for width, height in [(375,667),(1280,1800)]:
+            context = await browser.new_context(viewport={'width':width,'height':height}, reduced_motion='no-preference')
+            page = await context.new_page()
+            errors, payloads = [], []
+            page.on('pageerror', lambda e: errors.append(str(e)))
+            async def intercept(route):
+                if route.request.method == 'POST':
+                    payloads.append(route.request.post_data_json)
+                    await route.fulfill(status=500, content_type='application/json', body='{}')
+                else:
+                    await route.continue_()
+            await page.route('**/webhook/**', intercept)
+            try:
+                await page.goto(BASE+'/lp/field-service?utm_source=mobile_check', wait_until='domcontentloaded')
+                await expect(page.locator('.fs-conversion')).to_be_visible()
+                # Button interaction below also verifies hydration and event handlers.
+                cta = page.locator('#top').get_by_role('button', name='Falar com especialista')
+                box = await cta.bounding_box()
+                assert box['y'] + box['height'] <= height, box
+                assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                await page.screenshot(path=str(OUT/f'top-{width}.png'))
+                assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationDuration') == '6s'
+                await page.emulate_media(reduced_motion='reduce')
+                assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationName') == 'none'
+                await page.emulate_media(reduced_motion='no-preference')
+                print(f'check {width}: top CTA ends at {box["y"]+box["height"]:.1f}px, no overflow, reduced motion respected')
+                for value in ['1 à 4','5 à 19','20 à 49','50 +']:
+                    await page.get_by_role('button', name=value, exact=True).click()
+                    await expect(page.get_by_role('heading', name='Conte sobre sua operação.')).to_be_visible()
+                    await expect(page.locator('select[name="quantas_unidades__enderecos_voce_opera"]')).to_have_value(value)
+                    events = await page.evaluate('window.dataLayer.filter(e=>e.event==="cta_click").map(e=>e.button_name)')
+                    assert events[-1] == 'unidades_'+value, events
+                    await page.get_by_role('button',name='Fechar',exact=True).click()
+                await page.locator('#top').scroll_into_view_if_needed()
+                await cta.click()
+                await expect(page.locator('select')).to_have_value('')
+                await page.get_by_label('Primeiro nome').fill('Teste')
+                await page.get_by_label('E-MAIL CORPORATIVO').fill('teste@example.com')
+                await page.get_by_label('WHATSAPP').fill('11987654321')
+                await page.get_by_label('NOME DA EMPRESA').fill('Teste automatizado')
+                await page.locator('select').select_option('20 à 49')
+                await page.get_by_role('button',name='ENVIAR E AGENDAR CONVERSA').click()
+                await expect(page.get_by_role('alert')).to_be_visible()
+                assert payloads[-1]['respostas']['QUANTAS UNIDADES / ENDEREÇOS VOCÊ OPERA?'] == '20 à 49'
+                assert payloads[-1]['utm_source'] == 'mobile_check'
+                await expect(page.get_by_label('Primeiro nome')).to_have_value('Teste')
+                await page.get_by_role('button',name='Fechar',exact=True).click()
+                print(f'check {width}: four prefilled selectors, primary reset, intercepted payload, preserved failure inputs and UTM')
+                for section in ['dor','servicos']:
+                    cards = page.locator(f'#{section} [role="button"]')
+                    for i in range(await cards.count()):
+                        card = cards.nth(i)
+                        title = await card.locator('h3').inner_text()
+                        await card.scroll_into_view_if_needed()
+                        if i == 0:
+                            await card.focus()
+                            await card.press('Enter')
+                        else:
+                            await card.click()
+                        await expect(page.get_by_role('heading',name='Conte sobre sua operação.')).to_be_visible()
+                        events = await page.evaluate('window.dataLayer.filter(e=>e.event==="cta_click").map(e=>e.button_name)')
+                        assert events[-1] == 'card_'+title
+                        await page.get_by_role('button',name='Fechar',exact=True).click()
+                await page.get_by_role('button',name='TENHO UM FORNECEDOR',exact=True).click()
+                await page.locator('#dor [role="button"]').first.click()
+                await expect(page.get_by_role('heading',name='Conte sobre sua operação.')).to_be_visible()
+                await page.get_by_role('button',name='Fechar',exact=True).click()
+                contract = page.get_by_role('region',name='Respostas sobre o contrato')
+                for item in await contract.locator('h3').all():
+                    q = await item.inner_text()
+                    answer = await item.locator('..').locator('p').inner_text()
+                    trigger = page.locator('#faq').get_by_role('button',name=q,exact=True)
+                    await trigger.click()
+                    await expect(page.locator('#faq').get_by_text(answer,exact=True)).to_be_visible()
+                    await trigger.click()
+                print(f'check {width}: pain/scope cards, keyboard, alternate scenario and four exact FAQ answers')
+                await page.emulate_media(reduced_motion='reduce')
+                if width < 768:
+                    await page.locator('#dor').scroll_into_view_if_needed()
+                    await expect(page.locator('.fs-sticky')).to_be_visible()
+                    await page.locator('.fs-sticky').get_by_role('button').click()
+                    events = await page.evaluate('window.dataLayer.filter(e=>e.event==="cta_click").map(e=>e.button_name)')
+                    assert events[-1] == 'sticky_mobile'
+                    await page.get_by_role('button',name='Fechar',exact=True).click()
+                    await page.locator('#contato').scroll_into_view_if_needed()
+                    await expect(page.locator('.fs-sticky')).to_have_count(0)
+                    await page.locator('#top').scroll_into_view_if_needed()
+                    await expect(page.locator('.fs-sticky')).to_have_count(0)
+                    await expect(page.locator('.grid.grid-cols-3.md\\:hidden img')).to_have_count(12)
+                    await page.locator('#dor').scroll_into_view_if_needed()
+                    style = await page.locator('#dor .fs-reveal').first.evaluate('(el)=>({opacity:getComputedStyle(el).opacity,transition:getComputedStyle(el).transitionDuration})')
+                    assert style == {'opacity':'1','transition':'0s'}, style
+                    print('check mobile: sticky CTA opens and hides at contact/top; twelve static logos, no reveal transition')
+                else:
+                    await expect(page.locator('.fs-sticky')).to_have_count(0)
+                    await page.get_by_role('region',name='Atalhos da página').get_by_role('link',name='Ver o case').click()
+                    await expect(page).to_have_url(BASE+'/lp/field-service?utm_source=mobile_check#cases')
+                await page.goto(BASE+'/lp/field-service-visual-novo',wait_until='domcontentloaded')
+                await expect(page.locator('.fs-visual-test')).to_be_visible()
+                await expect(page.locator('.fs-conversion')).to_have_count(0)
+                await expect(page.get_by_role('button',name='5 à 19',exact=True)).to_have_count(0)
+                await expect(page.locator('#dor [role="button"]')).to_have_count(0)
+                await expect(page.locator('.fs-brazil-map')).to_have_count(0)
+                await page.screenshot(path=str(OUT/f'experiment-{width}.png'))
+                assert not errors, errors
+                print(f'check {width}: visual experiment retains legacy layout; no runtime errors; no real submissions')
+            except Exception:
+                print(await page.locator('body').aria_snapshot())
+                await page.screenshot(path=str(OUT/'failure.png'))
+                raise
+            await context.close()
+        await browser.close()
+
+asyncio.run(main())

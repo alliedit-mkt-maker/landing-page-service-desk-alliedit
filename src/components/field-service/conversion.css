@@ -1,0 +1,47 @@
+/* Only the original campaign opts in; the visual experiment stays unchanged. */
+.fs-conversion .fs-hero {
+  background: radial-gradient(ellipse at 85% 30%, var(--brand), transparent 65%), var(--brand-deep);
+}
+.fs-conversion .fs-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; padding-block: 64px; align-items: center; }
+.fs-conversion .fs-hero-copy { grid-column: 1; grid-row: 1; }
+.fs-conversion .fs-hero-badge { margin-bottom: 24px; }
+.fs-conversion .fs-hero h1 { font-size: clamp(2.75rem, 4.5vw, 4.25rem); line-height: 1.08; }
+.fs-conversion .fs-hero-support { margin-top: 24px; font-size: 18px; line-height: 1.6; max-width: 640px; }
+.fs-conversion .fs-hero-cta { margin-top: 28px; min-height: 54px; border-radius: 4px; }
+.fs-conversion .fs-hero-map { grid-column: 2; grid-row: 1 / span 2; }
+.fs-conversion .fs-hero-points { grid-column: 1; grid-row: 2; }
+.fs-conversion .fs-brazil-map { width: 100%; height: auto; max-height: 520px; }
+.fs-conversion .fs-map-outline { stroke: var(--brand-foreground); stroke-width: 1.5; opacity: .6; fill: color-mix(in oklab, var(--brand) 24%, transparent); }
+.fs-conversion .fs-map-route { stroke: var(--accent-amber); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; }
+.fs-conversion .fs-map-halo { fill: var(--accent-amber); opacity: .18; }
+.fs-conversion .fs-map-dot { fill: var(--accent-amber); }
+.fs-conversion [role=button]:focus-visible, .fs-conversion button:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
+.fs-conversion .fs-hero button:focus-visible { outline-color: var(--brand-foreground); }
+.fs-conversion .fs-sticky { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+@keyframes fs-route-arrival { 0% { stroke-dashoffset: 1; } 80%,100% { stroke-dashoffset: 0; } }
+@keyframes fs-unit-light { 0%,100% { opacity: .45; } 15%,40% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .fs-conversion .fs-map-route { animation: fs-route-arrival 6s linear infinite; }
+  .fs-conversion .fs-map-unit { animation: fs-unit-light 6s ease-in-out infinite; }
+}
+@media (max-width: 767px) {
+  .fs-conversion .fs-hero { min-height: 0; }
+  .fs-conversion .fs-hero-grid { display: flex; flex-direction: column; gap: 20px; padding-block: 28px; align-items: stretch; }
+  .fs-conversion .fs-hero-badge { font-size: 10px; letter-spacing: .14em; margin-bottom: 16px; }
+  .fs-conversion .fs-hero h1 { font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
+  .fs-conversion .fs-hero-support { margin-top: 16px; font-size: 15px; line-height: 1.5; }
+  .fs-conversion .fs-hero-cta { margin-top: 20px; width: 100%; }
+  .fs-conversion .fs-hero-map { height: 140px; text-align: center; }
+  .fs-conversion .fs-brazil-map { height: 140px; width: auto; margin-inline: auto; }
+  .fs-conversion .fs-hero-points { font-size: 13px; line-height: 1.5; }
+  html.js .fs-conversion .fs-reveal, html.js .fs-conversion .fs-reveal-in, .fs-conversion .fade-up { opacity: 1; transform: none; transition: none; animation: none; }
+  .fs-conversion .card-hover { transition: none; }
+  .fs-conversion .card-hover:hover { transform: none; }
+  .fs-conversion main > section:not(#top):not([aria-label]) { padding-block: 56px; }
+  .fs-conversion #servicos h2 { white-space: normal; }
+  .fs-conversion footer { padding-bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-conversion .fs-map-route, .fs-conversion .fs-map-unit { animation: none; }
+  html.js .fs-conversion .fs-reveal { opacity: 1; transform: none; }
+}
