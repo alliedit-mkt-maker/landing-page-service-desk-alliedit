@@ -28,7 +28,7 @@
 .fs-conversion .fs-hero button:focus-visible { outline-color: var(--brand-foreground); }
 .fs-conversion .fs-sticky { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
 .fs-conversion .fs-scope-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.fs-conversion .fs-scope-contact { display: flex; height: 100%; min-height: 220px; align-items: center; justify-content: center; background: var(--brand); padding: 32px; }
+.fs-conversion .fs-scope-contact { display: flex; height: 100%; min-height: 220px; align-items: flex-start; justify-content: center; background: var(--brand); padding: 32px; }
 .fs-conversion .fs-scope-contact button { white-space: normal; }
 @media (min-width: 640px) and (max-width: 1023px) {
   .fs-conversion .fs-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -59,7 +59,7 @@
 }
 @media (max-width: 639px) {
   .fs-conversion .fs-scope-grid { grid-template-columns: minmax(0, 1fr); }
-  .fs-conversion .fs-scope-contact { min-height: 140px; padding: 24px; }
+  .fs-conversion .fs-scope-contact { min-height: 140px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-conversion .fs-map-connection, .fs-conversion .fs-map-halo, .fs-conversion .fs-map-service { animation: none; }

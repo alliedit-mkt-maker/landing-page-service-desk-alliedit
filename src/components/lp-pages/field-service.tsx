@@ -645,7 +645,7 @@ function Escopo({ onCTA }: { onCTA?: () => void }) {
               </div>
             </Reveal>
           ))}
-          {onCTA && <Reveal delay={0.3}><div className="fs-scope-contact"><button type="button" onClick={onCTA} className="btn-shine border border-brand-foreground/40 px-6 py-4 text-sm font-bold uppercase tracking-wider text-brand-foreground transition hover:bg-brand-deep">Falar com especialista <span aria-hidden="true">↗</span></button></div></Reveal>}
+          {onCTA && <Reveal delay={0.3}><div className="fs-scope-contact flex h-full flex-col justify-center bg-brand p-8 text-brand-foreground"><h3 className="mb-4 text-lg font-bold leading-snug">Falar com especialista</h3><button type="button" onClick={onCTA} className="inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent-amber hover:text-brand-foreground transition">→ Iniciar conversa</button></div></Reveal>}
         </div>
       </div>
     </section>
