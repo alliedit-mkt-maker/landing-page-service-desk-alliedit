@@ -178,7 +178,7 @@ function Hero({ onCTA }: { onCTA: () => void }) {
   </section>;
 }
 function ProofNumbers() {
-  return <section aria-label="Case Lojas Mel" className="bg-brand text-brand-foreground py-8 md:py-10"><div className="mx-auto max-w-7xl px-6">
+  return <section aria-label="Case Lojas Mel" className="bg-brand text-brand-foreground py-8 md:py-10"><div className="mx-auto max-w-7xl px-6 text-center">
     <h2 className="mb-6 text-2xl font-bold tracking-tight md:text-3xl">Um dos nossos muitos cases</h2>
     <div className="grid grid-cols-3 gap-4">{[{ v: "-40%", l: "Custo com suporte em campo" }, { v: "+5%", l: "SLA acima da meta contratual" }, { v: "96%", l: "Satisfação dos usuários" }].map((item) => <div key={item.v}><p className="text-4xl font-black tracking-tight text-accent-amber md:text-6xl">{item.v}</p><p className="mt-2 text-xs leading-relaxed md:text-sm">{item.l}</p></div>)}</div>
     <a href="#cases" onClick={(event) => scrollToSection(event, "cases")} className="fs-case-link mt-6 inline-flex min-h-11 items-center text-sm font-bold"><span className="underline underline-offset-4">Ver o case</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M4 4h8v8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
