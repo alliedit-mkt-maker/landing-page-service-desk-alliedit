@@ -38,3 +38,4 @@
 
 - [x] Refine the Field Service campaign hero/map, case heading/link, redundant shortcuts and compact contact modal; verify mobile/desktop, unchanged submission and isolated experiment without publishing.
 - [x] Apply the requested Field Service copy, map markers, logo size, case arrow and single scope CTA; remove the approved unit selector, verify the retained form question and FAQ-only answers on mobile/desktop, preserve the experiment; production build and 145 tests passed without publishing.
+- [x] Verify the Field Service full-screen opening at seven ultrawide, notebook, tablet and phone sizes; fill the scope grid with its single existing CTA, verify modal/tracking and 145 tests, preserve the experiment and do not publish.

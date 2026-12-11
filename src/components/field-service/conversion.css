@@ -1,8 +1,9 @@
 /* Only the original campaign opts in; the visual experiment stays unchanged. */
 .fs-conversion .fs-hero {
+  min-height: calc(100svh - 3.85rem);
   background: radial-gradient(ellipse at 85% 30%, var(--brand), transparent 65%), var(--brand-deep);
 }
-.fs-conversion .fs-hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; padding-block: 48px; align-items: center; }
+.fs-conversion .fs-hero-grid { display: grid; min-height: inherit; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 28px 48px; padding-block: 48px; align-items: center; align-content: center; }
 .fs-conversion .fs-hero-copy { grid-column: 1; grid-row: 1; }
 .fs-conversion .fs-hero-badge { margin-bottom: 16px; }
 .fs-conversion .fs-hero h1 { font-size: clamp(2.5rem, 3.8vw, 3.75rem); line-height: 1.08; }
@@ -21,6 +22,12 @@
 .fs-conversion [role=button]:focus-visible, .fs-conversion button:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
 .fs-conversion .fs-hero button:focus-visible { outline-color: var(--brand-foreground); }
 .fs-conversion .fs-sticky { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+.fs-conversion .fs-scope-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fs-conversion .fs-scope-contact { display: flex; height: 100%; min-height: 220px; align-items: center; justify-content: center; background: var(--brand); padding: 32px; }
+.fs-conversion .fs-scope-contact button { white-space: normal; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .fs-conversion .fs-scope-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @keyframes fs-route-arrival { 0% { stroke-dashoffset: 1; } 80%,100% { stroke-dashoffset: 0; } }
 @keyframes fs-unit-light { 0%,100% { opacity: .45; } 15%,40% { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -28,8 +35,7 @@
   .fs-conversion .fs-map-unit { animation: fs-unit-light 6s ease-in-out infinite; }
 }
 @media (max-width: 767px) {
-  .fs-conversion .fs-hero { min-height: 0; }
-  .fs-conversion .fs-hero-grid { display: flex; flex-direction: column; gap: 16px; padding-block: 24px; align-items: stretch; }
+  .fs-conversion .fs-hero-grid { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding-block: 24px; align-items: stretch; }
   .fs-conversion .fs-hero-badge { font-size: 10px; letter-spacing: .14em; margin-bottom: 16px; }
   .fs-conversion .fs-hero h1 { font-size: 32px; line-height: 1.08; letter-spacing: -.035em; }
   .fs-conversion .fs-hero-support { margin-top: 16px; font-size: 15px; line-height: 1.5; }
@@ -43,6 +49,10 @@
   .fs-conversion main > section:not(#top):not([aria-label]) { padding-block: 56px; }
   .fs-conversion #servicos h2 { white-space: normal; }
   .fs-conversion footer { padding-bottom: 88px; }
+}
+@media (max-width: 639px) {
+  .fs-conversion .fs-scope-grid { grid-template-columns: minmax(0, 1fr); }
+  .fs-conversion .fs-scope-contact { min-height: 140px; padding: 24px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fs-conversion .fs-map-route, .fs-conversion .fs-map-unit { animation: none; }

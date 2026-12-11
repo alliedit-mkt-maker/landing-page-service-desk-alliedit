@@ -624,7 +624,7 @@ function Escopo({ onCTA }: { onCTA?: () => void }) {
             </h2>
           </div>
         </Reveal>
-        <div className="grid gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-5">
+        <div className={`${onCTA ? "fs-scope-grid " : ""}grid gap-px overflow-hidden bg-foreground/15 sm:grid-cols-2 lg:grid-cols-5`}>
           {items.map((it, i) => (
             <Reveal key={it.title} delay={i * 0.06}>
               <div className={`${onCTA ? "" : "card-hover "}flex h-full flex-col gap-4 bg-white p-8`}>
@@ -636,8 +636,8 @@ function Escopo({ onCTA }: { onCTA?: () => void }) {
               </div>
             </Reveal>
           ))}
+          {onCTA && <Reveal delay={0.3}><div className="fs-scope-contact"><button type="button" onClick={onCTA} className="btn-shine border border-brand-foreground/40 px-6 py-4 text-sm font-bold uppercase tracking-wider text-brand-foreground transition hover:bg-brand-deep">Falar com especialista <span aria-hidden="true">↗</span></button></div></Reveal>}
         </div>
-        {onCTA && <div className="mt-12 flex justify-center"><button type="button" onClick={onCTA} className="btn-shine bg-brand px-8 py-4 text-sm font-bold uppercase tracking-wider text-brand-foreground transition hover:bg-brand-deep">Falar com especialista</button></div>}
       </div>
     </section>
   );
