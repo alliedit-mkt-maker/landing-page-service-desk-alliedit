@@ -321,6 +321,7 @@ function PainScenarios({
   onSelect: (key: Exclude<SelectedPath, null>) => void;
 }) {
   const enhanced = useContext(ConversionContext);
+  const [hasChosenScenario, setHasChosenScenario] = useState(false);
   const scenarios = [
     {
       key: "interno" as const,
@@ -362,12 +363,14 @@ function PainScenarios({
         <Reveal>
           <div className="mx-auto mb-14 flex max-w-xl flex-col gap-3 sm:flex-row sm:justify-center">
             {scenarios.map((s) => {
-              const isActive = active?.key === s.key;
+              const isActive = (!enhanced || hasChosenScenario) && active?.key === s.key;
               return (
                 <button
                   key={s.key}
                   type="button"
-                  onClick={() => onSelect(s.key)}
+                  onClick={() => { setHasChosenScenario(true); onSelect(s.key); }}
+                  aria-pressed={isActive}
+                  aria-controls="fs-pain-arguments"
                   className={`btn-shine flex-1 px-6 py-4 text-center text-sm font-semibold uppercase tracking-wider transition ${
                     isActive
                       ? "border border-brand bg-brand text-brand-foreground"
@@ -381,6 +384,7 @@ function PainScenarios({
           </div>
         </Reveal>
 
+        {(!enhanced || hasChosenScenario) && <div id="fs-pain-arguments" aria-live="polite">
         <p className="mb-6 text-xs font-bold uppercase tracking-[0.25em] text-foreground/45">
           {enhanced ? "Talvez você conheça esses sintomas:" : "Você pode estar reconhecendo alguns destes sinais."}
         </p>
@@ -397,6 +401,7 @@ function PainScenarios({
             </div>
           ))}
         </div>
+        </div>}
       </div>
     </section>
   );
