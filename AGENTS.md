@@ -26,6 +26,6 @@
 - LeadForm initial question values are optional and validated against existing options; preserve submission, masking, attribution and thank-you logic for every caller.
 
 - Field Service compact modal styling is opt-in through ContactModal compact; keep shared LeadForm behavior and the legacy visual experiment unchanged.
-- The campaign Brazil SVG uses a proportionate Natural Earth public-domain outline, not a hand-shaped silhouette; keep routes and markers in its coordinate system.
+- The campaign Brazil SVG uses a proportionate Natural Earth outline with short local connections, service pulses and tool icons, never a continuous flight-like route; keep markers in its coordinate system and motion CSS-only with reduced-motion support.
 - Field Service scope uses one section CTA and non-interactive cards only on the campaign; keep pain-card interactions and legacy experiment unchanged.
 - Field Service campaign hero fills the small viewport height minus its existing header, with intrinsic overflow for short screens; its single scope CTA completes the responsive grid without changing the visual experiment.

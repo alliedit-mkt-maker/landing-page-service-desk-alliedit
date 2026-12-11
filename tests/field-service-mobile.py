@@ -38,9 +38,9 @@ async def main():
                 await expect(page.get_by_role('heading',name='Um dos nossos muitos cases',exact=True)).to_be_visible()
                 assert await page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                 await page.screenshot(path=str(OUT/f'top-{width}.png'))
-                assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationDuration') == '6s'
+                assert await page.locator('.fs-map-connection').first.evaluate('(el)=>getComputedStyle(el).animationDuration') == '6s'
                 await page.emulate_media(reduced_motion='reduce')
-                assert await page.locator('.fs-map-route').evaluate('(el)=>getComputedStyle(el).animationName') == 'none'
+                assert await page.locator('.fs-map-connection').first.evaluate('(el)=>getComputedStyle(el).animationName') == 'none'
                 await page.emulate_media(reduced_motion='no-preference')
                 print(f'check {width}: top CTA ends at {box["y"]+box["height"]:.1f}px, no overflow, reduced motion respected')
                 await expect(page.get_by_role('region',name='Unidades da operação')).to_have_count(0)
