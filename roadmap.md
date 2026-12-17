@@ -43,3 +43,5 @@
 - [x] Remove misleading hover effects on Cabeamento, Service Desk and campaign client logos; verify desktop/mobile controls and deliver report without publishing.
 
 - [x] Replace only the three requested campaign hero circles with existing-style arrows; verify desktop/mobile, inventory other circle lists and deliver report without publishing.
+
+- [x] Enlarge only the three campaign hero arrows, verify first-line alignment and mobile CTA visibility, and deliver before/after report without publishing.
