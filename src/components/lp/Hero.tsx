@@ -33,7 +33,7 @@ export function Hero() {
           <ul className="flex flex-col gap-4 sm:gap-5 mb-10 sm:mb-12">
             {bullets.map((b, i) => (
               <Reveal as="li" key={b} variant="fade-up" delay={240 + i * 100} className="flex items-start gap-3">
-                <div aria-hidden className="size-5 rounded-full border-2 border-gold shrink-1 mt-0.5 animate-soft-pulse" />
+                <span aria-hidden className="text-gold text-sm mt-0.5 w-5 shrink-0">→</span>
                 <p className="text-sm font-medium leading-snug text-petrol/90">{b}</p>
               </Reveal>
             ))}

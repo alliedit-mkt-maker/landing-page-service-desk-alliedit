@@ -41,3 +41,5 @@
 - [x] Verify the Field Service full-screen opening at seven ultrawide, notebook, tablet and phone sizes; fill the scope grid with its single existing CTA, verify modal/tracking and 145 tests, preserve the experiment and do not publish.
 
 - [x] Remove misleading hover effects on Cabeamento, Service Desk and campaign client logos; verify desktop/mobile controls and deliver report without publishing.
+
+- [x] Replace only the three requested campaign hero circles with existing-style arrows; verify desktop/mobile, inventory other circle lists and deliver report without publishing.
