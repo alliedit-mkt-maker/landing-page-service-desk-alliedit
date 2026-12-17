@@ -29,7 +29,7 @@ export function Flexibility() {
         </Reveal>
         <div className="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
           {dims.map((d, i) => (
-            <Reveal as="article" key={d.title} variant="scale-in" delay={i * 100} className="bg-petrol p-6 sm:p-8 transition-colors hover:bg-petrol-light">
+            <Reveal as="article" key={d.title} variant="scale-in" delay={i * 100} className="bg-petrol p-6 sm:p-8">
               <h3 className="font-bold mb-3 text-lg">{d.title}</h3>
               <p className="text-sm text-white/60 leading-relaxed">{d.body}</p>
             </Reveal>

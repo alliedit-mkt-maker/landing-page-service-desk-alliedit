@@ -25,7 +25,7 @@ export function CaseStudy() {
           </p>
         </Reveal>
 
-        <Reveal variant="scale-in" className="bg-surface border border-border overflow-hidden mb-12 hover-lift">
+        <Reveal variant="scale-in" className="bg-surface border border-border overflow-hidden mb-12">
           <div className="grid md:grid-cols-2">
             <div className="aspect-square md:aspect-auto bg-petrol relative grid place-items-center p-8 sm:p-12 overflow-hidden">
               <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 size-60 rounded-full bg-gold/15 blur-3xl animate-float-slow" />

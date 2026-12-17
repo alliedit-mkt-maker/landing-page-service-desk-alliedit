@@ -131,14 +131,14 @@ function Services() {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
           {services.map((s, i) => (
-            <Reveal as="article" key={s.title} variant="fade-up" delay={i * 100} className="bg-surface p-6 sm:p-8 flex flex-col group transition-colors hover:bg-petrol hover:text-white relative overflow-hidden">
+            <Reveal as="article" key={s.title} variant="fade-up" delay={i * 100} className="bg-surface p-6 sm:p-8 flex flex-col relative overflow-hidden">
               <span className="font-mono text-[11px] text-gold mb-4">{String(i + 1).padStart(2, "0")}</span>
-              <h3 className="font-extrabold text-lg sm:text-xl mb-4 leading-tight text-balance text-ink-mid group-hover:text-white transition-colors">{s.title}</h3>
-              <p className="text-petrol/80 text-sm leading-relaxed group-hover:text-white/80 transition-colors">{s.desc}</p>
-              <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-[grid-template-rows] duration-500 ease-out mt-0 group-hover:mt-6">
-                <ul className="overflow-hidden space-y-2 border-t border-white/0 group-hover:border-white/15 pt-0 group-hover:pt-4 transition-all">
+              <h3 className="font-extrabold text-lg sm:text-xl mb-4 leading-tight text-balance text-ink-mid">{s.title}</h3>
+              <p className="text-petrol/80 text-sm leading-relaxed">{s.desc}</p>
+              <div className="mt-6">
+                <ul className="space-y-2 border-t border-petrol/15 pt-4">
                   {s.items.map((it) => (
-                    <li key={it} className="flex items-start gap-2 text-sm text-white/80">
+                    <li key={it} className="flex items-start gap-2 text-sm text-petrol">
                       <span aria-hidden className="text-gold mt-0.5">→</span>
                       <span>{it}</span>
                     </li>
@@ -197,7 +197,7 @@ function WhyAllied() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
           {whyItems.map((it, i) => (
-            <Reveal as="article" key={it.title} variant="fade-up" delay={i * 90} className="bg-surface p-6 sm:p-8 group transition-colors hover:bg-petrol/[0.04]">
+            <Reveal as="article" key={it.title} variant="fade-up" delay={i * 90} className="bg-surface p-6 sm:p-8">
               <span className="font-mono text-[11px] text-gold mb-4 block">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="font-extrabold text-lg sm:text-xl mb-3 leading-tight text-balance text-ink-mid">{it.title}</h3>
               <p className="text-petrol/70 text-sm leading-relaxed">{it.body}</p>
@@ -238,7 +238,7 @@ function Process() {
         </Reveal>
         <div className="grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
           {steps.map((s, i) => (
-            <Reveal as="article" key={s.title} variant="scale-in" delay={i * 100} className="bg-petrol p-6 sm:p-8 transition-colors hover:bg-petrol-light">
+            <Reveal as="article" key={s.title} variant="scale-in" delay={i * 100} className="bg-petrol p-6 sm:p-8">
               <span className="font-mono text-[11px] text-gold mb-3 block">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="font-bold mb-3 text-lg">{s.title}</h3>
               <p className="text-sm text-white/60 leading-relaxed">{s.body}</p>
@@ -329,7 +329,7 @@ function CaseNestle() {
           </p>
         </Reveal>
 
-        <Reveal variant="scale-in" className="bg-surface border border-border overflow-hidden hover-lift">
+        <Reveal variant="scale-in" className="bg-surface border border-border overflow-hidden">
           <div className="grid md:grid-cols-2">
             <div className="aspect-square md:aspect-auto bg-petrol relative grid place-items-center p-8 sm:p-12 overflow-hidden">
               <div aria-hidden className="pointer-events-none absolute -top-16 -right-16 size-60 rounded-full bg-gold/15 blur-3xl animate-float-slow" />

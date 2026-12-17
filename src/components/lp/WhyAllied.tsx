@@ -25,7 +25,7 @@ export function WhyAllied() {
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-px bg-border border border-border">
           {items.map((it, i) => (
-            <Reveal as="article" key={it.title} variant="fade-up" delay={i * 90} className="bg-surface p-6 sm:p-8 group transition-colors hover:bg-petrol/[0.04]">
+            <Reveal as="article" key={it.title} variant="fade-up" delay={i * 90} className="bg-surface p-6 sm:p-8">
               <span className="font-mono text-[11px] text-gold mb-4 block">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="font-extrabold text-lg sm:text-xl mb-3 leading-tight text-balance text-ink-mid">{it.title}</h3>
               <p className="text-petrol/70 text-sm leading-relaxed">{it.body}</p>

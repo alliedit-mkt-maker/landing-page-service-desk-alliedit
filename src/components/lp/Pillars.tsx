@@ -64,10 +64,10 @@ export function Pillars() {
           {pillars.map((p, i) => {
             const body = selectedPath ? p.micro[selectedPath] : p.main;
             return (
-              <Reveal as="article" key={p.title} variant="fade-up" delay={i * 120} className="bg-surface p-6 sm:p-8 flex flex-col group transition-colors hover:bg-petrol hover:text-white">
+              <Reveal as="article" key={p.title} variant="fade-up" delay={i * 120} className="bg-surface p-6 sm:p-8 flex flex-col">
                 <span className="font-mono text-[11px] text-gold mb-4">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="font-extrabold text-lg sm:text-xl mb-4 leading-tight text-balance text-ink-mid">{p.title}</h3>
-                <p className="text-petrol/80 text-sm leading-relaxed group-hover:text-white/80 transition-colors">{body}</p>
+                <p className="text-petrol/80 text-sm leading-relaxed">{body}</p>
               </Reveal>
             );
           })}

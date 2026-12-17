@@ -51,7 +51,7 @@ export function PathToggle() {
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-border border border-border">
               {pains.map((p, i) => (
-                <article key={p.title} className="bg-surface p-6 sm:p-8 group hover:bg-petrol hover:text-white transition-colors" style={{ animation: `reveal-fade-up 0.7s ${i * 80}ms cubic-bezier(0.16,1,0.3,1) both` }}>
+                <article key={p.title} className="bg-surface p-6 sm:p-8" style={{ animation: `reveal-fade-up 0.7s ${i * 80}ms cubic-bezier(0.16,1,0.3,1) both` }}>
                   <span className="font-mono text-[11px] text-gold mb-4 block">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="font-bold text-base sm:text-lg mb-3 leading-snug">{p.title}</h3>
                   <p className="text-sm leading-relaxed opacity-80">{p.body}</p>

@@ -265,7 +265,7 @@ function Clients() {
                 alt=""
                 loading="lazy"
                 decoding="async"
-                className={`max-h-12 max-w-full object-contain grayscale opacity-60${enhanced ? "" : " transition duration-300 hover:grayscale-0 hover:opacity-100"}`}
+                className="max-h-12 max-w-full object-contain grayscale opacity-60"
               />
             </div>
           ))}
