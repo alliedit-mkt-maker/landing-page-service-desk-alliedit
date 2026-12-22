@@ -17,7 +17,7 @@ export const Route = createFileRoute("/obrigado")({
   component: ObrigadoPage,
 });
 
-const WA_NUMBER = "5511943319875";
+const WA_NUMBER = "5511915902417";
 const waMessage = (service: string) =>
   `Olá! Me interessei pelo ${service} da Allied IT e gostaria de falar com um especialista.`;
 const WA_MSG_DEFAULT = waMessage("Service Desk");

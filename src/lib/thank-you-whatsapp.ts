@@ -50,5 +50,5 @@ export function thankYouWhatsappMessage(pageUrl = ""): string {
 }
 
 export function thankYouWhatsappHref(pageUrl = ""): string {
-  return `https://wa.me/5511943319875?text=${encodeURIComponent(thankYouWhatsappMessage(pageUrl))}`;
+  return `https://wa.me/5511915902417?text=${encodeURIComponent(thankYouWhatsappMessage(pageUrl))}`;
 }

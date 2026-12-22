@@ -37,7 +37,7 @@ function ObrigadoPage() {
               Precisa falar agora?
             </h2>
             <a
-              href={`https://wa.me/5511943319875?text=${encodeURIComponent("Olá, me interessei pelo Field Services da Allied IT")}`}
+              href={`https://wa.me/5511915902417?text=${encodeURIComponent("Olá, me interessei pelo Field Services da Allied IT")}`}
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-block bg-brand px-8 py-4 text-sm font-bold uppercase tracking-wider text-brand-foreground transition hover:bg-brand-deep"

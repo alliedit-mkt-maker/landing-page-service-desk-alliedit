@@ -39,7 +39,7 @@ describe("thank-you messages follow the submission page", () => {
       assert.equal(thankYouWhatsappMessage(path), `${prefix} sobre ${subject}.`);
       const url = new URL(thankYouWhatsappHref(`https://alliedit.com.br${path}/?utm_source=test#form`));
       assert.equal(url.origin, "https://wa.me");
-      assert.equal(url.pathname, "/5511943319875");
+      assert.equal(url.pathname, "/5511915902417");
       assert.equal(url.searchParams.get("text"), `${prefix} sobre ${subject}.`);
     });
   }
