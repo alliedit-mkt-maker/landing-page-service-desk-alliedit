@@ -83,7 +83,7 @@ async def main():
                 await expect(page.get_by_role('heading',name='Conte sobre sua operação.')).to_be_visible()
                 await page.get_by_role('button',name='Fechar',exact=True).click()
                 await expect(page.locator('#servicos [role="button"]')).to_have_count(0)
-                scope_cta = page.locator('#servicos').get_by_role('button',name='Falar com especialista',exact=True)
+                scope_cta = page.locator('#servicos').get_by_role('button',name='→ Iniciar conversa',exact=True)
                 await expect(page.locator('#servicos button')).to_have_count(1)
                 await scope_cta.click()
                 await expect(page.get_by_role('dialog',name='Falar com especialista',exact=True)).to_be_visible()

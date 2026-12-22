@@ -57,6 +57,7 @@ import { Route as SiteServicosInteligenciaArtificialRouteImport } from './routes
 import { Route as SiteServicosProductEngineeringRouteImport } from './routes/_site.servicos.product-engineering'
 import { Route as SiteServicosSmartCloudOpsRouteImport } from './routes/_site.servicos.smart-cloud-ops'
 import { Route as ApiPublicCandidaturaRouteImport } from './routes/api/public/candidatura'
+import { Route as LpFieldServiceIndexRouteImport } from './routes/lp.field-service.index'
 import { Route as LpFieldServiceObrigadoRouteImport } from './routes/lp.field-service.obrigado'
 import { Route as SiteBlogPagePageRouteImport } from './routes/_site.blog.page.$page'
 import { Route as SiteBlogCategoriaCategoryIndexRouteImport } from './routes/_site.blog.categoria.$category.index'
@@ -314,6 +315,11 @@ const ApiPublicCandidaturaRoute = ApiPublicCandidaturaRouteImport.update({
   path: '/api/public/candidatura',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LpFieldServiceIndexRoute = LpFieldServiceIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => LpFieldServiceRoute,
+} as any)
 const LpFieldServiceObrigadoRoute = LpFieldServiceObrigadoRouteImport.update({
   id: '/obrigado',
   path: '/obrigado',
@@ -386,6 +392,7 @@ export interface FileRoutesByFullPath {
   '/blog/': typeof SiteBlogIndexRoute
   '/produtos/': typeof SiteProdutosIndexRoute
   '/servicos/': typeof SiteServicosIndexRoute
+  '/lp/field-service/': typeof LpFieldServiceIndexRoute
   '/blog/page/$page': typeof SiteBlogPagePageRoute
   '/blog/categoria/$category/': typeof SiteBlogCategoriaCategoryIndexRoute
   '/blog/categoria/$category/page/$page': typeof SiteBlogCategoriaCategoryPagePageRoute
@@ -411,7 +418,6 @@ export interface FileRoutesByTo {
   '/lp/alocacao-ti': typeof LpAlocacaoTiRoute
   '/lp/cabeamento': typeof LpCabeamentoRoute
   '/lp/cabeamento-estruturado': typeof LpCabeamentoEstruturadoRoute
-  '/lp/field-service': typeof LpFieldServiceRouteWithChildren
   '/lp/field-service-visual-novo': typeof LpFieldServiceVisualNovoRoute
   '/lp/headset-callcenter': typeof LpHeadsetCallcenterRoute
   '/lp/headset-callcenter-pago': typeof LpHeadsetCallcenterPagoRoute
@@ -439,6 +445,7 @@ export interface FileRoutesByTo {
   '/blog': typeof SiteBlogIndexRoute
   '/produtos': typeof SiteProdutosIndexRoute
   '/servicos': typeof SiteServicosIndexRoute
+  '/lp/field-service': typeof LpFieldServiceIndexRoute
   '/blog/page/$page': typeof SiteBlogPagePageRoute
   '/blog/categoria/$category': typeof SiteBlogCategoriaCategoryIndexRoute
   '/blog/categoria/$category/page/$page': typeof SiteBlogCategoriaCategoryPagePageRoute
@@ -494,6 +501,7 @@ export interface FileRoutesById {
   '/_site/blog/': typeof SiteBlogIndexRoute
   '/_site/produtos/': typeof SiteProdutosIndexRoute
   '/_site/servicos/': typeof SiteServicosIndexRoute
+  '/lp/field-service/': typeof LpFieldServiceIndexRoute
   '/_site/blog/page/$page': typeof SiteBlogPagePageRoute
   '/_site/blog/categoria/$category/': typeof SiteBlogCategoriaCategoryIndexRoute
   '/_site/blog/categoria/$category/page/$page': typeof SiteBlogCategoriaCategoryPagePageRoute
@@ -549,6 +557,7 @@ export interface FileRouteTypes {
     | '/blog/'
     | '/produtos/'
     | '/servicos/'
+    | '/lp/field-service/'
     | '/blog/page/$page'
     | '/blog/categoria/$category/'
     | '/blog/categoria/$category/page/$page'
@@ -574,7 +583,6 @@ export interface FileRouteTypes {
     | '/lp/alocacao-ti'
     | '/lp/cabeamento'
     | '/lp/cabeamento-estruturado'
-    | '/lp/field-service'
     | '/lp/field-service-visual-novo'
     | '/lp/headset-callcenter'
     | '/lp/headset-callcenter-pago'
@@ -602,6 +610,7 @@ export interface FileRouteTypes {
     | '/blog'
     | '/produtos'
     | '/servicos'
+    | '/lp/field-service'
     | '/blog/page/$page'
     | '/blog/categoria/$category'
     | '/blog/categoria/$category/page/$page'
@@ -656,6 +665,7 @@ export interface FileRouteTypes {
     | '/_site/blog/'
     | '/_site/produtos/'
     | '/_site/servicos/'
+    | '/lp/field-service/'
     | '/_site/blog/page/$page'
     | '/_site/blog/categoria/$category/'
     | '/_site/blog/categoria/$category/page/$page'
@@ -1027,6 +1037,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicCandidaturaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lp/field-service/': {
+      id: '/lp/field-service/'
+      path: '/'
+      fullPath: '/lp/field-service/'
+      preLoaderRoute: typeof LpFieldServiceIndexRouteImport
+      parentRoute: typeof LpFieldServiceRoute
+    }
     '/lp/field-service/obrigado': {
       id: '/lp/field-service/obrigado'
       path: '/obrigado'
@@ -1123,10 +1140,12 @@ const SiteRouteWithChildren = SiteRoute._addFileChildren(SiteRouteChildren)
 
 interface LpFieldServiceRouteChildren {
   LpFieldServiceObrigadoRoute: typeof LpFieldServiceObrigadoRoute
+  LpFieldServiceIndexRoute: typeof LpFieldServiceIndexRoute
 }
 
 const LpFieldServiceRouteChildren: LpFieldServiceRouteChildren = {
   LpFieldServiceObrigadoRoute: LpFieldServiceObrigadoRoute,
+  LpFieldServiceIndexRoute: LpFieldServiceIndexRoute,
 }
 
 const LpFieldServiceRouteWithChildren = LpFieldServiceRoute._addFileChildren(

@@ -45,3 +45,4 @@
 - [x] Replace only the three requested campaign hero circles with existing-style arrows; verify desktop/mobile, inventory other circle lists and deliver report without publishing.
 
 - [x] Enlarge only the three campaign hero arrows, verify first-line alignment and mobile CTA visibility, and deliver before/after report without publishing.
+- [x] Restore the Field Service standalone thank-you screen while preserving the campaign, metadata and new WhatsApp number; verify both routes, campaign interactions and production build without publishing.
