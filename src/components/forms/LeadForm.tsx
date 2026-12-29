@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { buildLeadPayload, DEFAULT_LEAD_FORM_ID, getLeadForm, LEAD_WEBHOOK_URL } from "@/lib/lead-forms";
-import { formatBrPhone, normalizeBrDigits, setupWhatsappMask } from "@/lib/whatsapp-mask";
+import { normalizeBrDigits } from "@/lib/whatsapp-mask";
+import { isValidWhatsapp, maskWhatsappInput, WHATSAPP_ERROR } from "@/lib/whatsapp-validation";
 import { getUtms } from "@/lib/utm";
 import { pushEvent } from "@/components/lp/LpProvider";
 
@@ -24,19 +25,26 @@ export function LeadForm({ formId, product, source, formName, onSubmitted, submi
   const submittedRef = useRef(onSubmitted);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [whatsappError, setWhatsappError] = useState(false);
   const id = useId().replace(/:/g, "_");
   submittedRef.current = onSubmitted;
 
-  useEffect(() => setupWhatsappMask(formRef.current), [activeFormId]);
+  const validateWhatsapp = (focus = false) => {
+    const input = formRef.current?.elements.namedItem("hs_whatsapp_phone_number");
+    if (!(input instanceof HTMLInputElement)) return false;
+    const valid = isValidWhatsapp(input.value);
+    setWhatsappError(!valid);
+    if (!valid && focus) input.focus();
+    return valid;
+  };
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (submitting) return;
     const form = event.currentTarget;
+    if (!validateWhatsapp(true)) return;
     const data = new FormData(form);
-    const whatsappInput = form.elements.namedItem("hs_whatsapp_phone_number");
     const whatsapp = String(data.get("hs_whatsapp_phone_number") ?? "");
-    if (whatsappInput instanceof HTMLInputElement) whatsappInput.value = formatBrPhone(whatsapp);
     if (String(data.get("website") ?? "")) {
       setError(SUBMIT_ERROR);
       return;
@@ -77,6 +85,7 @@ export function LeadForm({ formId, product, source, formName, onSubmitted, submi
         sessionStorage.setItem("lp_origin_path", `${window.location.hostname}${window.location.pathname}`);
       } catch { /* noop */ }
       form.reset();
+      setWhatsappError(false);
       submittedRef.current(pageUrl);
     } catch {
       setError(SUBMIT_ERROR);
@@ -97,7 +106,34 @@ export function LeadForm({ formId, product, source, formName, onSubmitted, submi
       </div>
       <div className="hs-form-field">
         <label htmlFor={`${id}-whatsapp`}>WHATSAPP<span className="hs-form-required" aria-hidden="true">*</span></label>
-        <input id={`${id}-whatsapp`} name="hs_whatsapp_phone_number" type="tel" autoComplete="tel" required />
+        <input
+          id={`${id}-whatsapp`} name="hs_whatsapp_phone_number" type="tel" autoComplete="tel" inputMode="numeric" placeholder="(11) 98765-4321" required
+          aria-invalid={whatsappError}
+          aria-describedby={whatsappError ? `${id}-whatsapp-error` : undefined}
+          onInput={(event) => {
+            const input = event.currentTarget;
+            const caret = input.selectionStart;
+            const before = input.value;
+            input.value = maskWhatsappInput(before);
+            if (caret !== null && caret < before.length) {
+              const digitCount = before.slice(0, caret).replace(/\D/g, "").length;
+              let seen = 0;
+              let position = 0;
+              while (position < input.value.length && seen < digitCount) {
+                if (/\d/.test(input.value[position] ?? "")) seen++;
+                position++;
+              }
+              input.setSelectionRange(position, position);
+            }
+            if (whatsappError) setWhatsappError(!isValidWhatsapp(input.value));
+          }}
+          onBlur={() => validateWhatsapp()}
+          onInvalid={(event) => {
+            event.preventDefault();
+            validateWhatsapp(true);
+          }}
+        />
+        {whatsappError && <p id={`${id}-whatsapp-error`} role="alert" className="mt-1 text-xs text-destructive">{WHATSAPP_ERROR}</p>}
       </div>
       <div className="hs-form-field">
         <label htmlFor={`${id}-company`}>NOME DA EMPRESA<span className="hs-form-required" aria-hidden="true">*</span></label>
@@ -121,7 +157,7 @@ export function LeadForm({ formId, product, source, formName, onSubmitted, submi
       </div>
       {error && <p role="alert" className="mt-3 text-sm font-medium text-destructive">{error}</p>}
       <div className="hs-submit">
-        <button type="submit" className="hs-button disabled:cursor-not-allowed disabled:opacity-60" disabled={submitting}>
+        <button type="submit" className="hs-button disabled:cursor-not-allowed disabled:opacity-60" disabled={submitting} onClick={(event) => { if (!validateWhatsapp(true)) event.preventDefault(); }}>
           {submitting ? "ENVIANDO..." : "ENVIAR E AGENDAR  CONVERSA"}
         </button>
       </div>

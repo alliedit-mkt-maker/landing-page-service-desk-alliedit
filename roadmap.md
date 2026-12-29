@@ -46,3 +46,5 @@
 
 - [x] Enlarge only the three campaign hero arrows, verify first-line alignment and mobile CTA visibility, and deliver before/after report without publishing.
 - [x] Restore the Field Service standalone thank-you screen while preserving the campaign, metadata and new WhatsApp number; verify both routes, campaign interactions and production build without publishing.
+
+- [x] Validate WhatsApp across all 24 lead definitions, preserve payload/events, verify 78 intercepted desktop/mobile checks and 152 tests, deliver report without publishing.
